@@ -1,0 +1,77 @@
+const GLOSSARY = {
+  "account": ["Account", "An entry on the BToken chain that records what its owner has, in BToken and in custom tokens. An account pays rent."],
+  "address": ["Address", "A series of characters that names an account. Others need it to send something to the account."],
+  "atomic-swap": ["Atomic swap", "A sale of tokens for bitcoin without anyone in between. The protocol locks the seller's tokens and hands them to the buyer once the bitcoin payment has arrived in time. If nobody pays, the tokens return to the seller."],
+  "block": ["Block", "A batch of new entries that a network adds to its chain. In the Bitcoin chain and in the BToken chain, a new block comes about every ten minutes."],
+  "btoken": ["BToken", "The BToken network's own currency, BTK for short. Fees and rent are paid in it."],
+  "btoken-chain": ["BToken chain", "The public record that all computers in the BToken network keep. It grows by one BToken block at a time."],
+  "btoken-protocol": ["BToken protocol", "The rules that all computers in the BToken network follow."],
+  "circulation": ["Circulation", "All tokens of a custom token that have left the issuing account."],
+  "custom-token": ["Custom token", "A contract that a user, its issuer, has created on the BToken network under a name of its own. It says who delivers what and when to whoever returns a token."],
+  "fee": ["Fee", "What a TX costs. The sender chooses it, and TXs with a higher fee are served first when a block is full."],
+  "hash": ["Hash", "A value computed from a file or a text. If a single character of the file changes, so does its hash, so the hash shows whether a file is still the same."],
+  "holder": ["Holder", "Whoever has some of a custom token on their account."],
+  "id": ["ID", "A series of characters that belongs to one custom token alone. The protocol computes it as a hash of all token fields except the ID itself, so nobody can copy it."],
+  "issuer": ["Issuer", "The user who has created a custom token. Only the issuer can mint it, and only the issuer can delete it on the accounts of others."],
+  "issuing-account": ["Issuing account", "The issuer's account from which a custom token was created and is minted. Holders return their tokens to it."],
+  "locker": ["Locker", "The part of BTokenGUI where tokens are sold and bought for bitcoin."],
+  "main-address": ["Main address", "The first address of a wallet. The wallet keeps all accepted custom tokens on it."],
+  "mint": ["Mint", "The part of BTokenGUI where custom tokens are created, minted and deleted."],
+  "minting": ["Minting", "Making new tokens of a custom token. Only its issuer can do this, at any time and in any amount."],
+  "node": ["Node", "The program that connects a user to the BToken network and the Bitcoin network."],
+  "offer": ["Offer", "Custom tokens sent to an account that does not accept them yet. They stay on the sender's account until the receiver accepts them or the sender retracts them."],
+  "redeeming": ["Redeeming", "Returning tokens to the issuer in exchange for what the issuer has promised."],
+  "rent": ["Rent", "What an account pays in BToken for the space it takes up on all computers of the network, about every two weeks. An account that has no BToken left for it is deleted, and its custom tokens return to their issuers."],
+  "retracting": ["Retracting", "Taking back an offer that the receiver has not accepted yet."],
+  "revoking": ["Revoking", "Ending the acceptance of a custom token. It destroys the balance of that token on the account."],
+  "satoshi": ["Satoshi", "The smallest unit of bitcoin. 100,000,000 satoshis make one bitcoin."],
+  "stablecoin": ["Stablecoin", "A custom token whose issuer promises to pay a fixed amount of money, such as one dollar, for each returned token."],
+  "terms": ["Terms", "A file with the issuer's general terms and conditions. The file stays outside the BToken chain, which stores only a hash of it, so that anyone can check whether a file is the right one."],
+  "tx": ["TX", "Short for transaction, a step that changes something on a chain. It takes effect once a block contains it."],
+  "wallet": ["Wallet", "The part of BTokenGUI that shows what a user owns, and that sends and receives it."]
+};
+
+function showDefinition(link) {
+  const [term, definition] = GLOSSARY[link.hash.slice(1)];
+  const popover = document.getElementById("definition") ?? document.body.appendChild(document.createElement("div"));
+  const heading = document.createElement("strong");
+  const all = document.createElement("a");
+
+  popover.id = "definition";
+  popover.popover = "auto";
+  heading.textContent = term;
+  all.href = link.href;
+  all.textContent = "Glossary";
+  popover.replaceChildren(heading, document.createElement("br"), definition + " ", all);
+  popover.showPopover();
+
+  const place = link.getClientRects()[0];
+  const left = Math.min(place.left, document.documentElement.clientWidth - popover.offsetWidth - 12);
+  const isBelow = place.bottom + popover.offsetHeight + 12 < window.innerHeight;
+
+  popover.style.left = `${Math.max(12, left)}px`;
+  popover.style.top = `${isBelow ? place.bottom + 6 : Math.max(12, place.top - popover.offsetHeight - 6)}px`;
+}
+
+function writeGlossary(list) {
+  for (const [id, [term, definition]] of Object.entries(GLOSSARY)) {
+    const name = document.createElement("dt");
+    const text = document.createElement("dd");
+
+    name.id = id;
+    name.textContent = term;
+    text.textContent = definition;
+    list.append(name, text);
+  }
+
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+document.addEventListener("click", event => {
+  const link = event.target.closest("a.term");
+
+  if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+    event.preventDefault();
+    showDefinition(link);
+  }
+});
