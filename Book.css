@@ -75,10 +75,6 @@ p, ol, ul {
   line-height: 1.5;
 }
 
-#definition a {
-  color: var(--accent);
-}
-
 dt {
   margin-top: 1.25rem;
   font-family: "Segoe UI", system-ui, sans-serif;
@@ -224,6 +220,12 @@ figure {
   fill: var(--panel);
   stroke: var(--line);
   stroke-width: 1.5;
+}
+
+.diagram .divider {
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
 }
 
 .diagram .axis {

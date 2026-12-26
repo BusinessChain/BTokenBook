@@ -20,7 +20,7 @@
 <figure>
 <svg class="diagram" viewBox="0 30 540 225" role="img" aria-label="Two time lines. Today the farmer creates maize tokens and sells them to the miller for bitcoin. Until the harvest the farmer grows the maize and the miller holds the maize tokens, each for one sack. After the harvest the miller returns the maize tokens and gets the sacks of maize.">
 <defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z"/></marker>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5 2 L10 5 L5 8 Z"/></marker>
 </defs>
 <path class="axis" d="M75 80 H530 M75 200 H530"/>
 <path class="axis" d="M522 75 L530 80 L522 85 M522 195 L530 200 L522 205"/>
@@ -97,44 +97,66 @@
 
 <h2>The life of a token</h2>
 <section id="lifecycle">
-<p>This section follows the maize token from its creation to its end. The later sections show how the farmer and the miller carry out each stage in BTokenGUI, the app with which users take part in the BToken network.</p>
+<p>This section follows the maize token from its creation to its end.</p>
 
 <figure>
-<svg class="diagram" viewBox="0 5 400 286" role="img" aria-label="The farmer creates the maize token and mints into the farmer's account. From there the tokens are sold for bitcoin to the holders' accounts, are traded among holders, and are returned for maize. The farmer can sell returned tokens again or destroy them." style="max-width: 27rem">
+<svg class="diagram" viewBox="0 5 540 195" role="img" aria-label="The life of the maize token, from left to right. The farmer creates and mints it on the farmer's account. It is put up for sale in an atomic swap, bought and thereby moved to a holder's account, and possibly traded to another holder, either directly or through another atomic swap. The harvest falls between the first purchase and the redemption. After it, a holder redeems the token, which moves it back to the farmer's account. Its life ends when the farmer's account is deleted.">
 <g class="box">
-<rect x="80" y="10" width="180" height="60" rx="6"/>
-<rect x="80" y="118" width="180" height="60" rx="6"/>
-<rect x="80" y="226" width="180" height="60" rx="6"/>
+<rect x="75" y="28" width="455" height="168" rx="6"/>
+<path class="divider" d="M75 83 H530 M75 137 H530"/>
 </g>
+<g text-anchor="end" style="font-weight: 600">
+<text x="68" y="50">Farmer&rsquo;s</text>
+<text x="68" y="67">account</text>
+<text x="68" y="106">Atomic</text>
+<text x="68" y="123">swap</text>
+<text x="68" y="164">Holders&rsquo;</text>
+<text x="68" y="181">accounts</text>
+</g>
+<rect x="268" y="28" width="158" height="168" style="fill: var(--ink-soft); fill-opacity: 0.18"/>
+<text x="347" y="20" text-anchor="middle" class="note">harvest</text>
+<path class="flow" d="M86 50 L98 62 M98 50 L86 62 M509 50 L521 62 M521 50 L509 62"/>
 <g class="flow" marker-end="url(#arrow)">
-<path d="M170 70 V116"/>
-<path d="M130 178 V224"/>
-<path d="M210 226 V180"/>
-<path d="M260 148 H312"/>
-<path d="M260 241 H285 Q297 241 297 256 Q297 271 285 271 H262"/>
+<path d="M92 56 L149 56"/>
+<path d="M155 56 L199 56"/>
+<path d="M205 56 L240 105"/>
+<path d="M243 110 L288 156"/>
+<g stroke-dasharray="5 4" stroke-dashoffset="-4">
+<path d="M292 160 L353 114"/>
+<path d="M292 160 L394 183"/>
+<path d="M358 110 L397 179"/>
 </g>
-<g text-anchor="middle" style="font-weight: 600">
-<text x="170" y="30">Maize token</text>
-<text x="170" y="152">Farmer&rsquo;s account</text>
-<text x="170" y="260">Holders&rsquo; accounts</text>
+<path d="M400 184 L450 62"/>
+<path d="M452 56 L507 56"/>
 </g>
-<text x="170" y="46" text-anchor="middle" class="note">name, issuer, deliverable,</text>
-<text x="170" y="60" text-anchor="middle" class="note">size, delivery period, terms</text>
-<text x="182" y="96">mint</text>
-<text x="118" y="206" text-anchor="end">sell for bitcoin</text>
-<text x="222" y="206">return for maize</text>
-<text x="318" y="152">destroy</text>
-<text x="307" y="260">trade</text>
+<g style="fill: light-dark(#6e3806, #c2600f)">
+<circle cx="155" cy="56" r="5"/>
+<circle cx="205" cy="56" r="5"/>
+<circle cx="243" cy="110" r="5"/>
+<circle cx="292" cy="160" r="5"/>
+<circle cx="358" cy="110" r="5"/>
+<circle cx="400" cy="184" r="5"/>
+<circle cx="452" cy="56" r="5"/>
+</g>
+<g text-anchor="middle" style="fill: var(--accent)">
+<text x="121" y="50">create</text>
+<text x="180" y="50">mint</text>
+<text x="482.5" y="50">delete</text>
+<text transform="translate(224 83) rotate(55)" y="-6">sell</text>
+<text transform="translate(268 135) rotate(46)" y="-6">buy</text>
+<text x="350" y="156">trade</text>
+<text transform="translate(426 120) rotate(-68)" y="-6">redeem</text>
+</g>
 </svg>
 </figure>
 
 <h3>The farmer creates the token</h3>
-<p>In BTokenGUI, the farmer chooses the <a class="term" href="Glossary.html#issuing-account">issuing account</a>, fills in the other fields and optionally loads a file with the <a class="term" href="Glossary.html#terms">terms</a> and a logo. BTokenGUI generates a <a class="term" href="Glossary.html#hash">hash</a> of this file, which is stored in the token as the terms reference. The protocol then computes the ID:</p>
+<p>The farmer chooses the <a class="term" href="Glossary.html#issuing-account">issuing account</a>, fills in the contract fields and optionally adds a file with the <a class="term" href="Glossary.html#terms">terms</a> and a logo. A <a class="term" href="Glossary.html#hash">hash</a> of this file is stored in the token as the terms reference. The protocol then computes the ID:</p>
 <div class="table">
 <table class="fitted overlaid">
 <caption>Custom token layout</caption>
 <colgroup span="3" style="border: 2px solid var(--ink-soft)"></colgroup>
-<tr><th>Issuing account</th><td class="source" rowspan="7" style="position: relative">
+<tr><th>Issuing account</th><td class="source" rowspan="8" style="position: relative">
 <svg class="diagram" viewBox="0 0 48 100" preserveAspectRatio="none" role="img" aria-label="A brace spans the values of all fields from Issuing account to Terms reference." style="position: absolute; right: 0; top: 0; width: 48px; height: 100%">
 <g class="flow" style="stroke: #3f6f9f">
 <path vector-effect="non-scaling-stroke" d="M43 1 Q35 1 35 4 V47 Q35 50 27 50 Q35 50 35 53 V96 Q35 99 43 99"/>
@@ -150,21 +172,23 @@
 <tr><th>Deliverable</th><td class="entered">Maize, dry yellow grain</td></tr>
 <tr><th>Size</th><td class="entered">One sack of 100 kg</td></tr>
 <tr><th>Delivery period</th><td class="entered">1 October to 30 November 2027</td></tr>
+<tr><th>Transfer</th><td class="entered">To anyone</td></tr>
 <tr><th>Terms reference</th><td class="computed">9F3A07&hellip;52C41E</td>
 <td class="source" style="position: relative; min-width: 158px">
-<svg class="diagram" viewBox="0 -7 158 130" role="img" aria-label="The file with the terms and a logo goes through a hash, whose result is written into the field Terms reference." style="position: absolute; left: 0; top: calc(50% - 65px); width: 158px; height: 130px">
-<g transform="translate(-64 0)">
+<svg class="diagram" viewBox="0 -9 158 134" role="img" aria-label="A brace spans the file with the terms and a logo, which goes through a hash, whose result is written into the field Terms reference." style="position: absolute; left: 0; top: calc(50% - 67px); width: 158px; height: 134px">
+<g transform="translate(-64 4)">
 <path class="entered" d="M146 6 H186 L202 22 V102 H146 Z"/>
 <path fill="none" stroke="#ffffff" stroke-width="1.5" d="M186 6 V22 H202 M155 62 H193 M155 70 H193 M155 78 H193 M155 86 H193 M155 94 H180"/>
 <ellipse cx="172" cy="31" rx="7" ry="16" fill="#edbd2f"/>
 <path d="M172 15 V47 M168.5 18 V45 M175.5 18 V45 M166 24 H178 M165 29 H179 M165 34 H179 M166 39 H178" fill="none" stroke="#a8781a" stroke-width="0.8"/>
 <path d="M172 53 C160 50 159 38 162 29 C164 39 167 45 172 53 C177 45 180 39 182 29 C185 38 184 50 172 53 Z" fill="#5d9a48"/>
 </g>
-<path class="flow" style="stroke: #3f6f9f" stroke-dasharray="0.1 5" stroke-linecap="round" d="M75 58 H15"/>
+<path class="flow" style="stroke: #3f6f9f" d="M79 10 Q71 10 71 13 V55 Q71 58 63 58 Q71 58 71 61 V103 Q71 106 79 106"/>
+<path class="flow" style="stroke: #3f6f9f" stroke-dasharray="0.1 5" stroke-linecap="round" d="M58 58 H15"/>
 <path class="computed" d="M13 52 V64 L2 58 Z"/>
 <g text-anchor="middle">
-<text x="45" y="49">hash</text>
-<text x="106" y="118">terms and logo</text>
+<text x="37" y="49">hash</text>
+<text x="106" y="121">terms and logo</text>
 </g>
 </svg>
 </td></tr>
@@ -176,42 +200,155 @@
 </td><td class="computed" style="white-space: nowrap">T7mQ4x&hellip;Wp58Kd</td></tr>
 </table>
 </div>
-<p>The token is stored on the <a class="term" href="Glossary.html#btoken-chain">BToken chain</a>, the public record that all computers in the BToken network keep, so every buyer can read it there. It is standardized: BTokenGUI gives every custom token these same fields, whatever its issuer promises, so buyers can compare custom tokens at a glance.</p>
-<p>The terms are a file with the farmer&rsquo;s general terms and conditions. The file itself stays outside the BToken chain, and the farmer offers it for download, for example on a website or in a WhatsApp group. The reference on the chain is only a hash of the file, by which anyone can check that a downloaded file is the right one.</p>
-<p>Nobody can change the fields after the token has been created, not even the farmer, so a buyer knows that the promise stays the same.</p>
+<p>The token is stored on the <a class="term" href="Glossary.html#btoken-chain">BToken chain</a>, the public record that all computers in the BToken network keep, so every buyer can read it there. It is standardized: the protocol gives every custom token these same fields, whatever its issuer promises, so buyers can compare custom tokens at a glance.</p>
+<p>The terms are a file with the farmer&rsquo;s general terms and conditions. The file itself stays outside the BToken chain, and the farmer offers it for download, for example on a website. The reference on the chain is only a hash of the file, by which anyone can check that the downloaded terms are the right ones.</p>
+<p>Nobody can change the fields after the token has been created, not even the farmer, so a buyer knows that the promise stays the same. To change something, the farmer would have to create a new token.</p>
 <p>The protocol computes the token&rsquo;s <a class="term" href="Glossary.html#id">ID</a> as a hash of all token fields. Buyers use it to tell the farmer&rsquo;s token from imitations.</p>
 
 <h3>How buyers avoid impostors</h3>
 <p>The protocol does not check who an issuer is. Anyone can create a token, enter Oakfield Farm as its issuer, copy the promise and even the terms reference, and choose a similar name, such as Maize2O27 with a letter O. A buyer who falls for it pays the impostor and gets tokens for which the farmer owes nothing.</p>
-<p>What no impostor can copy is the ID, because it depends on the issuing account, and nobody else can create a token from the farmer&rsquo;s account. The farmer therefore publishes the ID where buyers already know the farmer, for example on the farm&rsquo;s website, in its WhatsApp group or on a sign at the farm. Buyers look for this ID, not for the name.</p>
-<p>The farmer also shows the ID as a QR code. A buyer scans it with BTokenGUI, which then opens exactly this token. So the buyer does not have to pick the token from a list, where it might not be clear which one is the farmer&rsquo;s.</p>
-<p>The ID is only as trustworthy as the place where a buyer finds it, because an impostor can also imitate the farm&rsquo;s website. A buyer who is not sure of the place asks the farmer in person or by phone before paying.</p>
+<p>What no impostor can copy is the ID, because it depends on the issuing account, and nobody else can create a token from the farmer&rsquo;s account. The farmer therefore publishes the ID where buyers already know the farmer, for example on the farm&rsquo;s website, in its chat group or on a sign at the farm. Buyers look for this ID, not for the name.</p>
+
+<figure>
+<svg class="diagram" viewBox="0 0 540 190" role="img" aria-label="Three places where the farmer publishes the ID of the token: as a QR code on a sign at the farm, as a QR code and text on the farm's website, and as text in the farm's chat group.">
+<defs>
+<symbol id="qr" viewBox="-2 -2 25 25">
+<path fill="#ffffff" d="M-2 -2 H23 V23 H-2 Z"/>
+<path fill="#22252a" shape-rendering="crispEdges" d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM14 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h2v1h-2zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h3v1h-3zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h2v1h-2zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h7v1h-7zM9 6h1v1h-1zM11 6h2v1h-2zM14 6h7v1h-7zM8 7h1v1h-1zM10 7h2v1h-2zM0 8h2v1h-2zM4 8h1v1h-1zM9 8h1v1h-1zM11 8h2v1h-2zM14 8h1v1h-1zM16 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM14 9h2v1h-2zM17 9h4v1h-4zM0 10h1v1h-1zM2 10h3v1h-3zM6 10h2v1h-2zM12 10h3v1h-3zM17 10h4v1h-4zM2 11h4v1h-4zM12 11h1v1h-1zM17 11h3v1h-3zM0 12h11v1h-11zM13 12h5v1h-5zM20 12h1v1h-1zM9 13h4v1h-4zM14 13h2v1h-2zM18 13h1v1h-1zM20 13h1v1h-1zM0 14h7v1h-7zM12 14h3v1h-3zM18 14h2v1h-2zM0 15h1v1h-1zM6 15h1v1h-1zM13 15h1v1h-1zM15 15h5v1h-5zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM9 16h1v1h-1zM13 16h5v1h-5zM0 17h1v1h-1zM2 17h3v1h-3zM6 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM16 17h2v1h-2zM19 17h1v1h-1zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM9 18h2v1h-2zM13 18h3v1h-3zM18 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h2v1h-2zM17 19h1v1h-1zM20 19h1v1h-1zM0 20h7v1h-7zM8 20h3v1h-3zM12 20h3v1h-3zM16 20h2v1h-2zM20 20h1v1h-1z"/>
+</symbol>
+</defs>
+<path class="axis" d="M64 118 V160 M116 118 V160 M30 160 H150"/>
+<rect class="entered" x="38" y="12" width="104" height="108" rx="5"/>
+<text x="90" y="32" text-anchor="middle" style="font-size: 14px; font-weight: 600; fill: #ffffff">Maize2027</text>
+<use href="#qr" x="54" y="40" width="72" height="72"/>
+<path class="axis" d="M270 149 V160 M236 160 H304"/>
+<rect class="box" x="180" y="12" width="180" height="137" rx="6" style="stroke: var(--ink-soft)"/>
+<path class="axis" d="M180 30 H360"/>
+<g style="fill: var(--ink-soft)">
+<circle cx="191" cy="21" r="3"/>
+<circle cx="201" cy="21" r="3"/>
+<circle cx="211" cy="21" r="3"/>
+</g>
+<text x="192" y="48" style="font-size: 14px; font-weight: 600">Oakfield Farm</text>
+<path class="axis" d="M192 68 H262 M192 80 H262 M192 92 H262 M192 104 H262 M192 116 H262 M192 128 H240"/>
+<text x="312" y="66" text-anchor="middle" style="font-size: 12px; font-weight: 600">Maize2027</text>
+<use href="#qr" x="284" y="70" width="56" height="56"/>
+<text x="312" y="140" text-anchor="middle" textLength="76" lengthAdjust="spacingAndGlyphs" style="font-size: 11px">T7mQ4x&hellip;Wp58Kd</text>
+<rect class="box" x="394" y="6" width="112" height="154" rx="12" style="stroke: var(--ink-soft)"/>
+<path class="axis" d="M438 13 H462 M394 35 H506"/>
+<text x="450" y="29" text-anchor="middle" style="font-size: 12px; font-weight: 600">Oakfield Farm</text>
+<rect x="402" y="42" width="66" height="16" rx="6" style="fill: var(--line)"/>
+<path class="axis" d="M410 50 H458"/>
+<path class="computed" d="M408 64 H490 Q496 64 496 70 V108 L502 114 H408 Q402 114 402 108 V70 Q402 64 408 64 Z"/>
+<g style="font-size: 12px; fill: #ffffff">
+<text x="408" y="83" style="font-weight: 600">Maize2027</text>
+<text x="408" y="102" textLength="84" lengthAdjust="spacingAndGlyphs">T7mQ4x&hellip;Wp58Kd</text>
+</g>
+<rect x="402" y="124" width="50" height="18" rx="6" style="fill: var(--line)"/>
+<path class="axis" d="M410 133 H442"/>
+<g text-anchor="middle">
+<text x="90" y="182">sign at the farm</text>
+<text x="270" y="182">website</text>
+<text x="450" y="182">chat group</text>
+</g>
+</svg>
+</figure>
+
+<p>A buyer who scans the QR code or copies and pastes the ID gets to exactly this token and does not have to pick it from a list, where it might not be clear which one is the farmer&rsquo;s.</p>
+<p>Never buy a token whose ID comes from a source you do not trust. The ID is only as trustworthy as the place where a buyer finds it, because an impostor can also imitate the farm&rsquo;s website. A buyer who is not sure of the place asks the farmer in person or by phone before paying.</p>
 
 <h3>The farmer mints 1000 tokens</h3>
-<p>At first there is a maize token, but not a single piece of it. The farmer <a class="term" href="Glossary.html#minting">mints</a> 1000 pieces, one for each sack of the expected harvest, and they arrive on the farmer&rsquo;s issuing account.</p>
+<p>So far, the maize token is only defined, and no tokens exist yet. The farmer <a class="term" href="Glossary.html#minting">mints</a> 1000 tokens, one for each sack of the expected harvest, and they arrive on the farmer&rsquo;s issuing account. In the field Size, an issuer can choose any unit for one token. The farmer has chosen a sack of 100 kg, but it could just as well be a kilogram or a ton. A token cannot be split, so the issuer chooses the smallest unit that anyone should be able to trade.</p>
 <p>As long as the tokens lie on the issuing account, the farmer has promised nothing to anyone. Only tokens that have left it are <a class="term" href="Glossary.html#circulation">in circulation</a>, and each of those is a sack the farmer owes.</p>
 
 <h3>The farmer sells the tokens</h3>
-<p>The farmer offers the tokens for bitcoin in <a class="term" href="Glossary.html#atomic-swap">atomic swaps</a>. In an atomic swap the protocol locks the farmer&rsquo;s tokens and hands them to the buyer once the buyer&rsquo;s bitcoin payment has arrived in time, so the two need nobody in between to hold the tokens or the bitcoin. Instead of bitcoin, the farmer can ask for another custom token. A farmer who needs fertilizer, for example, can swap maize tokens directly for fertilizer tokens, which saves a second atomic swap and its fees. The farmer can also send tokens to someone directly, for example to a neighbor who pays in cash.</p>
+<p>The farmer offers the tokens for bitcoin in <a class="term" href="Glossary.html#atomic-swap">atomic swaps</a>. In an atomic swap, the protocol hands the tokens to the buyer once the bitcoin payment has arrived, so the two need nobody in between to hold the tokens or the bitcoin. The chapter &ldquo;Atomic Swaps&rdquo; explains how this works.</p>
+<p>The farmer can also send tokens to someone directly, for example to a customer who comes to the farm shop and pays in cash or by credit card.</p>
+
+<h3>The miller receives the maize tokens</h3>
+<p>Maize tokens reach the miller in three ways: the miller buys them in an atomic swap or at the farm shop with cash or credit card, or the farmer sends them unasked, for example as pay for milling.</p>
+
+<figure>
+<svg class="diagram" viewBox="0 0 540 192" role="img" aria-label="Three ways in which maize tokens reach the miller's account. In an atomic swap, the farmer sells them into the swap, and the miller buys them out of it. With the acceptance QR code that the miller shows, the farmer sends them directly to the miller's account. If they are sent unasked, they wait on the farmer's account as an offer, until the miller accepts them, which moves them to the miller's account, or the farmer retracts them.">
+<g class="box">
+<rect x="75" y="24" width="113" height="164" rx="6"/>
+<rect x="198" y="24" width="126" height="164" rx="6"/>
+<rect x="334" y="24" width="196" height="164" rx="6"/>
+<path class="divider" d="M75 89 H188 M198 89 H324 M334 89 H530 M75 135 H188 M198 135 H324 M334 135 H530"/>
+</g>
+<g text-anchor="end" style="font-weight: 600">
+<text x="68" y="51">Farmer&rsquo;s</text>
+<text x="68" y="68">account</text>
+<text x="68" y="108">Atomic</text>
+<text x="68" y="125">swap</text>
+<text x="68" y="159">Miller&rsquo;s</text>
+<text x="68" y="176">account</text>
+</g>
+<g class="note" text-anchor="middle">
+<text x="131" y="16">atomic swap</text>
+<text x="261" y="16">acceptance QR code</text>
+<text x="432" y="16">sent unasked</text>
+</g>
+<rect x="388" y="30" width="50" height="50" rx="5" style="fill: var(--ink-soft); fill-opacity: 0.18"/>
+<text x="413" y="46" text-anchor="middle" class="note">offer</text>
+<g class="flow" marker-end="url(#arrow)">
+<path d="M92 62 L125 107"/>
+<path d="M128 112 L166 159"/>
+<path d="M242 62 L278 157"/>
+<path d="M345 62 L407 62"/>
+<g stroke-dasharray="5 4" stroke-dashoffset="-4">
+<path d="M413 62 L450 157"/>
+<path d="M413 62 L499 62"/>
+</g>
+</g>
+<g style="fill: light-dark(#6e3806, #c2600f)">
+<circle cx="92" cy="62" r="5"/>
+<circle cx="128" cy="112" r="5"/>
+<circle cx="170" cy="163" r="5"/>
+<circle cx="242" cy="62" r="5"/>
+<circle cx="280" cy="163" r="5"/>
+<circle cx="345" cy="62" r="5"/>
+<circle cx="413" cy="62" r="5"/>
+<circle cx="452" cy="163" r="5"/>
+<circle cx="505" cy="62" r="5"/>
+</g>
+<g text-anchor="middle" style="fill: var(--accent)">
+<text transform="translate(110 87) rotate(54)" y="-6">sell</text>
+<text transform="translate(149 137) rotate(51)" y="-6">buy</text>
+<text transform="translate(261 112) rotate(69)" y="-6">send</text>
+<text x="367" y="56">send</text>
+<text transform="translate(432 112) rotate(69)" y="-6">accept</text>
+<text x="470" y="56">retract</text>
+</g>
+</svg>
+</figure>
+
+<p>In the farm shop, the miller shows an <a class="term" href="Glossary.html#acceptance-qr-code">acceptance QR code</a> on the phone. It holds the address of the miller&rsquo;s account and tells the protocol that the miller wants the tokens. The farmer scans it, the miller pays, and the farmer sends the tokens to this address. They arrive on the miller&rsquo;s account with the next <a class="term" href="Glossary.html#block">BToken block</a>.</p>
+<p>If the miller does not own a BToken account yet, the miller first opens one, simply by buying some <a class="term" href="Glossary.html#btoken">BToken</a>, the network&rsquo;s own currency, for bitcoin in an atomic swap. This is needed only once: as long as some BToken stays on the account, it also receives all tokens the miller buys later, whether maize tokens or others.</p>
+<p>If the miller has no maize tokens yet and the farmer sends some without the miller having asked for them, the miller first has to accept them. Every account pays a small <a class="term" href="Glossary.html#rent">rent</a> in BToken, which rises with each kind of token on it. So without this acceptance, a stranger could send the miller many kinds of worthless junk tokens, and the miller would pay the rent for them. Until the miller accepts the maize tokens, they stay on the farmer&rsquo;s account as an <a class="term" href="Glossary.html#offer">offer</a>. As long as the miller has not accepted them, the farmer can <a class="term" href="Glossary.html#retracting">retract</a> them. Once the miller has accepted, the tokens belong to the miller, and further maize tokens arrive without an offer.</p>
 
 <h3>The tokens circulate</h3>
-<p>The miller buys 50 maize tokens and is now free to keep them until the harvest, to resell them, or to pay with them, for example a shopkeeper who also wants maize. The farmer takes no part in this and need not even know of it. The promise belongs to whoever holds the token.</p>
-<p>The protocol also allows the farmer to restrict the maize token to registered addresses. The miller then first registers an address with the farmer, and only registered addresses can receive maize tokens. The farmer also decides whether registered holders may pass tokens on to each other or only return them to the farmer. The protocol offers these options because a regulator might restrict or prohibit the reselling of such tokens.</p>
+<p>The miller buys maize tokens and is now free to keep them until the harvest, to resell them, or to pay with them, for example a shopkeeper who also wants maize. The farmer takes no part in this and need not even know of it. The promise belongs to whoever holds the token.</p>
+<p>A regulator might restrict or prohibit the reselling of such tokens. Every custom token therefore has the field Transfer, which the farmer sets when creating the token. With &ldquo;To anyone&rdquo;, holders pass the tokens on freely. With &ldquo;Only to the issuer&rdquo;, they can only return them to the farmer. A miller who wants to pass such tokens on returns them, and the farmer sends them to the next holder. So no token changes hands without the farmer.</p>
+
+<h3>The farmer replaces stolen tokens</h3>
+<p>A thief who gets hold of the key to a holder&rsquo;s account can move the maize tokens to an account of their own. If the farmer believes the holder, the farmer deletes the stolen tokens on the thief&rsquo;s account. The holder opens a new account, and the farmer mints the same number of tokens anew and sends them there.</p>
+<p>The holder therefore informs the farmer of a theft as quickly as possible, so that the farmer can delete the tokens before the thief sells them. After that, a deletion would hit an innocent buyer. If Transfer is set to &ldquo;Only to the issuer&rdquo;, a theft is pointless: the thief can only return the tokens to the farmer and would have to collect the sacks in person.</p>
 
 <h3>The holders return the tokens</h3>
 <p>After the harvest, a holder drives to the farm, sends ten tokens back to the farmer&rsquo;s account, and gets ten sacks as soon as the tokens have arrived on the farmer&rsquo;s account. This is called <a class="term" href="Glossary.html#redeeming">redeeming</a> the tokens. The BToken chain records only that the tokens went back. The delivery of the maize happens outside the protocol, between two people at the farm.</p>
-<p>Returned tokens are out of circulation. If the farmer has more maize to sell, the farmer can sell them once more. Otherwise the farmer destroys them.</p>
+<p>Returned tokens are out of circulation. If the farmer has more maize to sell, the farmer can sell them once more. Otherwise they simply stay on the issuing account, where they promise nothing to anyone.</p>
 <p>For the next harvest the farmer creates a new custom token, because the old one is final and names the old delivery period.</p>
 
 <h3>Rent, and how a token ends</h3>
-<p>Every account takes up space on all computers that keep the BToken chain, and pays for it with <a class="term" href="Glossary.html#rent">rent</a>. The rent is paid in <a class="term" href="Glossary.html#btoken">BToken</a>, the network&rsquo;s own currency, and is taken from the account by itself, about every two weeks. The more data an account stores, the higher its rent. The number of tokens does not matter: 1000 maize tokens cost the same rent as one, while a further kind of custom token raises it.</p>
-<p>Still, the rent is tiny. About every two weeks, an account pays one unit for each byte it stores, and 100,000,000 units make one BToken. The farmer&rsquo;s account, with all fields of the maize token, takes up about 225 bytes. That makes about 5,800 units a year, or 0.00006 BToken. If one BToken were worth 100 dollars, the farmer would pay less than one cent a year.</p>
+<p>Every account takes up space on all computers that keep the BToken chain, and pays for it with <a class="term" href="Glossary.html#rent">rent</a>. The rent is paid in BToken and is taken from the account by itself, about every two weeks. The more data an account stores, the higher its rent. The number of tokens does not matter: 1000 maize tokens cost the same rent as one, while a further kind of custom token raises it.</p>
+<p>Still, the rent is tiny. About every two weeks, an account pays one unit for each byte it stores, and 100,000,000 units make one BToken. The farmer&rsquo;s account, with all fields of the maize token, takes up about 230 bytes. That makes about 5,900 units a year, or 0.00006 BToken. If one BToken were worth 100 dollars, the farmer would pay less than one cent a year.</p>
 <p>An account that has no BToken left for the rent is deleted. This concerns both sides:</p>
 <ul>
-<li>If a holder&rsquo;s account is deleted, the maize tokens on it return to the issuing account. The protocol records which account they came from, so that the farmer can give them back to the holder.</li>
+<li>If a holder&rsquo;s account is deleted, the maize tokens on it are deleted too. The protocol records the account and the amount, so that the farmer can mint new tokens for the holder.</li>
 <li>If the issuing account is deleted, the maize token itself ends. Its name becomes free for others, and holders can no longer send their tokens back to that account.</li>
 </ul>
-<p>So the farmer keeps enough BToken on the issuing account until the last sack is collected, and every holder does the same on their own account. Once all tokens are back, the farmer can withdraw all remaining BToken from the issuing account. The account is then deleted, and that is the regular end of the maize token.</p>
+<p>So the farmer keeps enough BToken on the issuing account until the last sack is collected, and every holder does the same on their own account. Once all tokens are back, the farmer <a class="term" href="Glossary.html#revoking">revokes</a> the maize token. This removes it from the issuing account, and that is its regular end.</p>
 <p>If the farmer forgets to top up the issuing account and it is deleted too early, the holders do not lose their maize tokens, because these lie on the holders&rsquo; own accounts. The farmer transfers BToken to the same address again and creates the token anew with exactly the same fields. The ID is computed from these fields, so it is the same as before, and the holders can return their tokens again. This fails only if someone else has taken the name in the meantime. The farmer then creates a token with another name and gives every holder new tokens for the old ones.</p>
 </section>
 
@@ -230,6 +367,7 @@
 <li>Beside <b>Created tokens</b>, press <b>Create New</b>.</li>
 <li>Enter the <b>Name</b>, here Maize2027. A name has at most 16 characters, only letters from A to Z, capital or lowercase, and digits.</li>
 <li>Fill in <b>Issuer</b>, <b>Deliverable</b>, <b>Size</b> and <b>Delivery period</b>. Together they have room for 500 bytes, which is about 50 words.</li>
+<li>Under <b>Transfer</b>, choose <b>To anyone</b>. With <b>Only to the issuer</b>, buyers could only return the tokens to the farmer.</li>
 <li>Beside <b>Terms</b>, press <b>Choose</b> and pick the file.</li>
 <li>Enter the <b>Fee</b> and press <b>Create</b>.</li>
 </ol>
@@ -251,7 +389,7 @@
 <li>Wait until the maize token is no longer marked as unconfirmed.</li>
 <li>In the form <b>Mint</b>, click the maize token. Its entry unfolds.</li>
 <li>Copy the text beside <b>ID</b>.</li>
-<li>Publish the ID beside the file with the terms, for example on the farm&rsquo;s website or in its WhatsApp group.</li>
+<li>Publish the ID beside the file with the terms, for example on the farm&rsquo;s website or in its chat group.</li>
 </ol>
 <p class="result">Whoever enters the published ID in BTokenGUI finds the farmer&rsquo;s maize token and reads what it promises. Whoever checks the published file against the token learns that it is the right one.</p>
 <div class="prevents">
@@ -277,13 +415,11 @@
 <li>The maize token is still unconfirmed and another user takes its name. Then nothing is minted either.</li>
 </ul>
 </div>
-<p>The protocol lets the farmer mint more at any time, and it does not count sacks. Keeping the number of tokens within the harvest is up to the farmer.</p>
 </div>
 
 <div class="story">
 <h3>Selling the tokens for bitcoin</h3>
-<p>The farmer wants bitcoin for the tokens now, from buyers the farmer does not know. For this the farmer uses <a class="term" href="Glossary.html#atomic-swap">atomic swaps</a>. An atomic swap locks an amount of tokens at a fixed price. A buyer first reserves it and then pays, and the protocol hands over the tokens once the payment stands in a <a class="term" href="Glossary.html#block">Bitcoin block</a>, the Bitcoin network&rsquo;s counterpart of the BToken block. If nobody pays, the tokens return to the farmer.</p>
-<p>An atomic swap is sold as a whole. So that every buyer finds a suitable amount with few atomic swaps, the farmer mixes the sizes. At 0.0002 BTC per token, the plan looks like this:</p>
+<p>The farmer wants bitcoin for the tokens now, from buyers the farmer does not know, and offers them in <a class="term" href="Glossary.html#atomic-swap">atomic swaps</a>. An atomic swap is sold as a whole. So that every buyer finds a suitable amount with few atomic swaps, the farmer mixes the sizes. At 0.0002 BTC per token, the plan looks like this:</p>
 <div class="table">
 <table>
 <thead>
@@ -320,32 +456,36 @@
 
 <div class="story">
 <h3>Sending tokens to someone directly</h3>
-<p>A neighbor wants 20 tokens and pays for them in cash. No atomic swap is needed, because the two trust each other. The farmer offers two atomic swaps of 10 tokens fewer and just sends the neighbor these 20 tokens.</p>
+<p>A customer comes to the farm shop, wants 20 tokens and pays for them in cash or by credit card. The farmer offers two atomic swaps of 10 tokens fewer and just sends the customer these 20 tokens.</p>
 <ol class="steps">
-<li>In the form <b>Mint</b>, click the maize token and choose the tab <b>Send</b>.</li>
-<li>Enter the neighbor&rsquo;s <b>Address</b>, or press <b>Scan</b> and scan it from the neighbor&rsquo;s phone.</li>
+<li>The customer enters the ID of the maize token into the field <b>Name or ID</b> of the own wallet and presses <b>Receive</b> beside it. The wallet shows an <a class="term" href="Glossary.html#acceptance-qr-code">acceptance QR code</a>.</li>
+<li>In the form <b>Mint</b>, the farmer clicks the maize token and chooses the tab <b>Send</b>.</li>
+<li>Press <b>Scan</b> beside <b>Address</b> and scan the acceptance QR code from the customer&rsquo;s phone.</li>
 <li>Enter 20 as the <b>Amount</b>, and the <b>Fee</b>.</li>
+<li>The customer pays in cash or by credit card.</li>
 <li>Press <b>Go</b>.</li>
 </ol>
-<p class="result">If the neighbor already accepts the maize token, the tokens are on the neighbor&rsquo;s account with the next BToken block, and the number in circulation rises by 20. If not, BTokenGUI says that the receiver has to accept the custom tokens first. They then stay on the issuing account as an <a class="term" href="Glossary.html#offer">offer</a>, listed under &ldquo;Offered to others&rdquo;, until the neighbor accepts them.</p>
+<p class="result">With the next BToken block, the customer&rsquo;s account holds the 20 tokens, and the number in circulation rises by 20. Only the farmer pays a fee.</p>
+<p>The farmer can also enter the address by hand, without an acceptance QR code. If the customer already accepts the maize token, the tokens arrive just the same. If not, BTokenGUI says that the receiver has to accept the custom tokens first, and lists them under &ldquo;Offered to others&rdquo; until then.</p>
 <div class="prevents">
 <ul>
 <li>The issuing account holds fewer than 20 tokens. The farmer mints first.</li>
-<li>The neighbor&rsquo;s address holds no BToken. Without it the neighbor cannot accept the tokens, and BTokenGUI says so.</li>
+<li>The customer&rsquo;s address holds no BToken. Without it the customer&rsquo;s account cannot hold the tokens, and BTokenGUI says so.</li>
+<li>No BToken block contains the tokens within about two hours after the customer has opened the acceptance QR code, for example because the fee is too low. The code has then expired, the tokens stay on the issuing account, and the customer shows a new one.</li>
 </ul>
 </div>
 </div>
 
 <div class="story">
 <h3>Retracting tokens nobody has accepted</h3>
-<p>The neighbor changes their mind and never accepts the 20 tokens. The farmer wants them back in order to sell them to someone else.</p>
+<p>Another customer has ordered 20 tokens by e-mail and given only an address, so the tokens are waiting as an offer. The customer changes their mind before accepting them and gets the money back. The farmer wants the tokens back in order to sell them to someone else.</p>
 <ol class="steps">
 <li>In the form <b>Mint</b>, click the maize token and choose the tab <b>Send</b>.</li>
 <li>Enter the <b>Fee</b>.</li>
-<li>Under <b>Offered to others</b>, find the entry with the neighbor&rsquo;s address and press <b>Retract</b>.</li>
+<li>Under <b>Offered to others</b>, find the entry with the customer&rsquo;s address and press <b>Retract</b>.</li>
 </ol>
 <p class="result">With the next BToken block, the entry disappears and the 20 tokens are back in the balance of the issuing account.</p>
-<p class="prevents">An earlier BToken block already contains the neighbor&rsquo;s acceptance. The tokens then belong to the neighbor.</p>
+<p class="prevents">An earlier BToken block already contains the customer&rsquo;s acceptance. The tokens then belong to the customer.</p>
 </div>
 
 <div class="story">
@@ -366,32 +506,11 @@
 <li>The holder sends a copy of the maize token with a similar name. It does not raise the balance, because the issuing account counts only the token it created.</li>
 </ul>
 </div>
-<p>The farmer can now sell the returned tokens once more, if there is maize left for them, or destroy them.</p>
-</div>
-
-<div class="story">
-<h3>Destroying tokens on the own account</h3>
-<p>The delivery period is over, and 60 tokens lie on the issuing account. The farmer has only 20 sacks left to sell and wants to destroy the other 40 tokens.</p>
-<p>A deletion always takes the whole balance of an account. So the farmer destroys all 60 tokens and mints 20 again.</p>
-<ol class="steps">
-<li>In the form <b>Mint</b>, click the maize token and copy the address beside <b>Issuing account</b>.</li>
-<li>Choose the tab <b>Delete</b>, paste the copied address as the <b>Address</b>, and enter the <b>Fee</b>. The <b>Reason</b> can stay empty.</li>
-<li>Press <b>Go</b>. BTokenGUI shows the balance that will be destroyed, here 60.</li>
-<li>Press <b>Go</b> again to confirm.</li>
-<li>Once the balance shows 0, choose the tab <b>Mint</b> and mint 20 tokens.</li>
-</ol>
-<p class="result">The balance of the issuing account falls to 0 with one BToken block and rises to 20 with a later one. The number in circulation does not change.</p>
-<div class="prevents">
-<ul>
-<li>Some tokens are locked in atomic swaps. They are not part of the balance, so they survive the deletion and return if nobody buys them.</li>
-<li>Some tokens are offered to others. They are destroyed too, so the farmer first waits for their acceptance if the receivers should get them.</li>
-</ul>
-</div>
 </div>
 
 <div class="story">
 <h3>Deleting tokens after a theft</h3>
-<p>A holder reports that someone has stolen the key to their account and moved 30 maize tokens to an address of the thief. The farmer believes the holder and wants to make the stolen tokens worthless and replace them.</p>
+<p>A holder reports that a thief has moved 30 maize tokens to an address of their own. The farmer believes the holder and wants to replace the stolen tokens.</p>
 <ol class="steps">
 <li>In the form <b>Mint</b>, click the maize token and choose the tab <b>Delete</b>.</li>
 <li>Enter the thief&rsquo;s <b>Address</b> and the <b>Fee</b>.</li>
@@ -399,7 +518,7 @@
 <li>Press <b>Go</b>, check the balance that BTokenGUI shows, and press <b>Go</b> again.</li>
 <li>Once the tokens are deleted, mint 30 new ones and send them to a new address of the holder.</li>
 </ol>
-<p>If the thief has already put the tokens up for sale, they are locked in an atomic swap and no longer on the thief&rsquo;s account. The farmer then deletes them there:</p>
+<p>If the thief has already put the tokens up for sale, the farmer deletes them in the atomic swap:</p>
 <ol class="steps">
 <li>In the tab <b>Delete</b>, enter the <b>Fee</b> and the <b>Reason</b>.</li>
 <li>Under <b>Locked in atomic swaps</b>, choose the atomic swap whose seller is the thief&rsquo;s address. The list also says whether a buyer has paid.</li>
@@ -412,11 +531,27 @@
 <li>A buyer has already received the tokens. They are now with someone who paid for them in good faith.</li>
 </ul>
 </div>
-<p>A deletion can hit the innocent. It takes the whole balance of the address, not only the stolen part, and a buyer whose payment already stands in a Bitcoin block has then paid for nothing. Whoever buys maize tokens trusts the farmer to use this power with care.</p>
 </div>
 
 <h3>Keeping the maize token alive</h3>
-<p>The issuing account pays <a class="term" href="Glossary.html#rent">rent</a>. If its BToken runs out, the maize token ends. When this comes close, the mint shows a warning at the maize token that says how many more times the account can pay. The farmer then transfers BToken to the address beside &ldquo;Issuing account&rdquo;, and keeps doing so until the last sack is collected.</p>
+<p>When the issuing account is about to run out of BToken for the <a class="term" href="Glossary.html#rent">rent</a>, the mint shows a warning at the maize token that says how many more times the account can pay. The farmer then transfers BToken to the address beside &ldquo;Issuing account&rdquo;, and keeps doing so until the last sack is collected.</p>
+
+<div class="story">
+<h3>Ending the maize token</h3>
+<p>The last sack is collected, and nobody holds maize tokens any more. The farmer wants to <a class="term" href="Glossary.html#revoking">revoke</a> the maize token, so that it no longer costs <a class="term" href="Glossary.html#rent">rent</a>. The account itself stays for the token of the next harvest.</p>
+<ol class="steps">
+<li>In the form <b>Mint</b>, click the maize token and check that the number in circulation is 0.</li>
+<li>Choose the tab <b>Revoke</b> and enter the <b>Fee</b>.</li>
+<li>Press <b>Go</b>, read the warning that holders can no longer return their tokens afterwards, and press <b>Go</b> again.</li>
+</ol>
+<p class="result">With the next BToken block, the maize token disappears from &ldquo;Created tokens&rdquo;, together with the tokens left on the issuing account. The other tokens the farmer has created stay as they are.</p>
+<div class="prevents">
+<ul>
+<li>The number in circulation is not 0. Holders could then no longer return their tokens, so the farmer waits until all are back.</li>
+<li>An atomic swap with maize tokens is still open. The farmer first presses &ldquo;Stop&rdquo; beside it and waits until its time is over.</li>
+</ul>
+</div>
+</div>
 </section>
 
 <h2>The miller holds maize tokens</h2>
@@ -428,7 +563,7 @@
 <p>To send something to an <a class="term" href="Glossary.html#account">account</a>, others need its <a class="term" href="Glossary.html#address">address</a>. A wallet can have many addresses, but it keeps all accepted custom tokens on the first one, the <a class="term" href="Glossary.html#main-address">main address</a>. The account of the main address needs some BToken for two reasons:</p>
 <ul>
 <li>Every step below that sends something to the network costs a <a class="term" href="Glossary.html#fee">fee</a> in BToken. The miller chooses it in the field &ldquo;Fee&rdquo;.</li>
-<li>The account pays <a class="term" href="Glossary.html#rent">rent</a>. If its BToken runs out, it is deleted, and its custom tokens return to their issuers.</li>
+<li>The account pays <a class="term" href="Glossary.html#rent">rent</a>. If its BToken runs out, it is deleted together with its custom tokens.</li>
 </ul>
 <p>The wallet warns almost three months ahead: &ldquo;The BToken of the main address runs out soon.&rdquo; The miller then presses &ldquo;Receive&rdquo; in the wallet and has BToken sent to the address shown.</p>
 <p>A step counts only once it stands in a <a class="term" href="Glossary.html#block">BToken block</a>, which takes about ten minutes, sometimes longer.</p>
@@ -514,26 +649,27 @@
 </div>
 
 <div class="story">
-<h3>Paying a shopkeeper who does not accept them yet</h3>
-<p>A second shopkeeper has never had maize tokens but is willing to take two of them for a sack of salt. The miller does the same as before, but the tokens now travel as an offer, and the shopkeeper has to accept it.</p>
+<h3>Paying a shopkeeper who has never had maize tokens</h3>
+<p>A second shopkeeper has never had maize tokens but is willing to take two of them for a sack of salt. The shopkeeper&rsquo;s wallet does not know the maize token yet, so the shopkeeper first enters its ID.</p>
 <ol class="steps">
-<li>The miller scans the shopkeeper&rsquo;s address, enters 2 as <b>Amount</b> and a <b>Fee</b>, and presses <b>Send</b>.</li>
-<li>Once a BToken block contains the offer, the shopkeeper finds it under <b>Offered to you</b>, compares the ID, enters a <b>Fee</b> and presses <b>Accept</b>.</li>
-<li>The shopkeeper waits until the entry under &ldquo;Offered to you&rdquo; has disappeared and the balance still shows the two tokens, and only then hands out the salt. Before that, the miller could still take the tokens back.</li>
+<li>The shopkeeper enters the ID that the farmer has published into the field <b>Name or ID</b> of the own wallet and presses <b>Receive</b> beside it. The wallet shows an <a class="term" href="Glossary.html#acceptance-qr-code">acceptance QR code</a>.</li>
+<li>The miller clicks the maize token in the list and presses <b>Scan</b> beside <b>Address</b> to scan this acceptance QR code.</li>
+<li>Enter 2 as <b>Amount</b> and a <b>Fee</b>, and press <b>Send</b>.</li>
+<li>The shopkeeper waits until a BToken block contains the payment, and only then hands out the salt.</li>
 </ol>
-<p class="result">After sending, the wallet tells the miller: &ldquo;The receiver has to accept the custom tokens first. Until then, your account pays the rent for them, and you can retract them.&rdquo; The miller&rsquo;s balance falls from 17 to 15, and the two tokens stand under &ldquo;Offered to others&rdquo; with the shopkeeper&rsquo;s address. When the shopkeeper&rsquo;s acceptance stands in a block, this entry disappears.</p>
+<p class="result">The miller&rsquo;s balance falls from 17 to 15 at once. With the next BToken block, the shopkeeper&rsquo;s account holds the two tokens. From then on, further maize tokens arrive there directly.</p>
 <div class="prevents">
 <ul>
-<li>The shopkeeper&rsquo;s account holds no BToken, without which it cannot accept anything. The wallet tells the miller so after sending. The miller can help out by sending the shopkeeper a little BToken, in the part &ldquo;Pay&rdquo; of the wallet.</li>
-<li>The shopkeeper does not accept the offer. It then stays open until the miller retracts it.</li>
+<li>The shopkeeper&rsquo;s account holds no BToken, without which it cannot hold custom tokens. The wallet tells the miller so. The miller can help out by sending the shopkeeper a little BToken, in the part &ldquo;Pay&rdquo; of the wallet.</li>
+<li>No BToken block contains the payment within about two hours after the shopkeeper has opened the acceptance QR code, for example because the fee is too low. The code has then expired, the tokens stay with the miller, and the shopkeeper shows a new one.</li>
 </ul>
 </div>
-<p>This payment needs two blocks, one for the offer and one for the acceptance, so it takes about twenty minutes or longer. A shopkeeper who expects maize tokens more often accepts them in advance.</p>
+<p>If the miller has only the shopkeeper&rsquo;s address, the tokens travel as an offer. The wallet then tells the miller: &ldquo;The receiver has to accept the custom tokens first. Until then, your account pays the rent for them, and you can retract them.&rdquo; The offer stands under &ldquo;Offered to others&rdquo; until the shopkeeper accepts it or the miller retracts it. Such a payment needs two blocks, one for the offer and one for the acceptance, so it takes about twenty minutes or longer.</p>
 </div>
 
 <div class="story">
 <h3>Retracting tokens that were not accepted</h3>
-<p>The miller has also sent two tokens to a baker, who has changed their mind and does not accept them. The miller wants the tokens back. To <a class="term" href="Glossary.html#retracting">retract</a> an offer means to take it back, which is possible as long as the receiver has not accepted it.</p>
+<p>The miller has also sent two tokens to the address of a baker, without an acceptance QR code. They wait as an offer, but the baker has changed their mind and does not accept them. The miller wants the tokens back. To <a class="term" href="Glossary.html#retracting">retract</a> an offer means to take it back, which is possible as long as the receiver has not accepted it.</p>
 <ol class="steps">
 <li>Find the baker&rsquo;s address under <b>Offered to others</b>.</li>
 <li>Enter a <b>Fee</b> at the bottom of the part &ldquo;Custom tokens&rdquo;.</li>
@@ -599,6 +735,7 @@
 <div class="prevents">
 <ul>
 <li>More maize tokens arrive between the first and the second press. The wallet then warns again with the new balance.</li>
+<li>The miller has shown an acceptance QR code for maize tokens within the last two hours. If someone still sends maize tokens with it, the maize token appears in the list again. The miller then keeps these tokens or revokes the maize token once more.</li>
 </ul>
 </div>
 <p>Tokens under &ldquo;Offered to others&rdquo; are not destroyed. If the miller retracts them later, the main address accepts the maize token again.</p>
@@ -613,9 +750,9 @@
 
 <div class="story">
 <h3>Buying the first BToken</h3>
-<p>The miller owns bitcoin but no BToken yet. The miller wants some, because only an account that holds BToken can accept and hold custom tokens. Both the <a class="term" href="Glossary.html#rent">rent</a> of the <a class="term" href="Glossary.html#account">account</a> and the fees for sending something from it are paid in BToken.</p>
+<p>The miller owns bitcoin but no BToken yet. The miller wants some, because only an account that holds BToken can hold custom tokens. Both the <a class="term" href="Glossary.html#rent">rent</a> of the <a class="term" href="Glossary.html#account">account</a> and the fees for sending something from it are paid in BToken.</p>
 <ol class="steps">
-<li>Open the form &ldquo;Bitcoin Anchorer&rdquo; with a click on the Bitcoin tank and send bitcoin to the <b>Funding address</b> shown there. BTokenGUI pays for atomic swaps from these funds.</li>
+<li>Open the form &ldquo;Bitcoin Anchorer&rdquo; with a click on the Bitcoin tank and send bitcoin to the <b>Funding address</b> shown there. It is the same as your main address. BTokenGUI pays for atomic swaps from these funds, and the tokens you buy arrive on the account of this address.</li>
 <li>Open the form &ldquo;Atomic swaps&rdquo; and choose <b>BToken</b> in the search. BToken is a choice of its own, because anyone can give a custom token the name BToken.</li>
 <li>Select an atomic swap, enter a <b>Fee in satoshis</b> and press <b>Reserve</b>. A <a class="term" href="Glossary.html#satoshi">satoshi</a> is the smallest unit of bitcoin.</li>
 <li>Wait until the button <b>Pay</b> appears, enter the <b>Highest fee in satoshis</b> and press it. The story &ldquo;Reserving and paying 50 tokens&rdquo; below explains both steps in detail.</li>
@@ -626,7 +763,7 @@
 <li>The funds do not cover the price and the fees.</li>
 <li>Nobody sells BToken at the moment.</li>
 <li>Another buyer reserves the atomic swap first.</li>
-<li>Buy enough BToken for the fees and for the rent until you want to collect the maize, because an account that runs out of BToken is deleted, and its custom tokens return to their issuers.</li>
+<li>Buy enough BToken for the fees and for the rent until you want to collect the maize, because an account that runs out of BToken is deleted together with its custom tokens.</li>
 </ul>
 </div>
 </div>
@@ -635,7 +772,7 @@
 <h3>Finding the farmer&rsquo;s maize tokens</h3>
 <p>The miller wants to buy from the farmer and not from an impostor. So the miller searches by the <a class="term" href="Glossary.html#id">ID</a> that the farmer has published beside the terms.</p>
 <ol class="steps">
-<li>Copy the ID from the place where the farmer publishes it, such as the farmer&rsquo;s website or WhatsApp group.</li>
+<li>Copy the ID from the place where the farmer publishes it, such as the farmer&rsquo;s website or chat group.</li>
 <li>Paste it into the field <b>ID or name</b> in the form &ldquo;Atomic swaps&rdquo;.</li>
 <li>Select an atomic swap in the list and read who delivers what and when.</li>
 <li>Download the file with the farmer&rsquo;s general terms and conditions, press <b>Check</b> beside <b>Terms</b> and choose the file.</li>
@@ -648,18 +785,6 @@
 <li>If you search by the name instead, compare the ID with the published one before you buy.</li>
 </ul>
 </div>
-</div>
-
-<div class="story">
-<h3>Accepting the maize token</h3>
-<p>The miller has to accept the maize token before buying it, because the network puts a custom token only into an account that accepts it. The form offers this step itself.</p>
-<ol class="steps">
-<li>Select one of the farmer&rsquo;s atomic swaps. The form tells you that your main address does not accept this custom token yet.</li>
-<li>Enter a <b>Fee in BTK</b>. BTK is the short form of BToken.</li>
-<li>Press <b>Accept</b>.</li>
-</ol>
-<p class="result">The form says that the acceptance is waiting for a BToken block. Once a block contains it, the note disappears, the button Reserve can be pressed, and the wallet lists the maize token under &ldquo;Custom tokens&rdquo; with a balance of 0.</p>
-<p class="prevents">The main address holds no BToken, or too little for the fee.</p>
 </div>
 
 <div class="story">
@@ -685,6 +810,7 @@
 <p class="result">The atomic swap shows &ldquo;Released&rdquo;, and the wallet shows a balance of 50 maize tokens. The farmer has the bitcoin, and 950 of the 1000 tokens are left for other buyers.</p>
 <div class="prevents">
 <ul>
+<li>The main address holds no BToken. Custom tokens cannot arrive there without it, and the form warns you before you reserve.</li>
 <li>Another buyer&rsquo;s reservation reaches a block first. The form then shows &ldquo;Reserved by another buyer&rdquo;, and you have lost only the fee of your reservation.</li>
 <li>The atomic swap ends before a Bitcoin block contains your reservation.</li>
 <li>Your funds do not cover the price and the highest fee.</li>

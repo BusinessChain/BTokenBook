@@ -1,4 +1,5 @@
 const GLOSSARY = {
+  "acceptance-qr-code": ["Acceptance QR code", "A QR code with which a receiver accepts a custom token in advance. It holds the receiver's address and signed acceptance, so the tokens arrive directly and not as an offer. It expires after about two hours."],
   "account": ["Account", "An entry on the BToken chain that records what its owner has, in BToken and in custom tokens. An account pays rent."],
   "address": ["Address", "A series of characters that names an account. Others need it to send something to the account."],
   "atomic-swap": ["Atomic swap", "A sale of tokens for bitcoin without anyone in between. The protocol locks the seller's tokens and hands them to the buyer once the bitcoin payment has arrived in time. If nobody pays, the tokens return to the seller."],
@@ -11,7 +12,7 @@ const GLOSSARY = {
   "fee": ["Fee", "What a TX costs. The sender chooses it, and TXs with a higher fee are served first when a block is full."],
   "hash": ["Hash", "A value computed from a file or a text. If a single character of the file changes, so does its hash, so the hash shows whether a file is still the same."],
   "holder": ["Holder", "Whoever has some of a custom token on their account."],
-  "id": ["ID", "A series of characters that belongs to one custom token alone. The protocol computes it as a hash of all token fields except the ID itself, so nobody can copy it."],
+  "id": ["ID", "A series of characters that belongs to one custom token alone. The protocol computes it as a hash of all token fields except the ID itself."],
   "issuer": ["Issuer", "The user who has created a custom token. Only the issuer can mint it, and only the issuer can delete it on the accounts of others."],
   "issuing-account": ["Issuing account", "The issuer's account from which a custom token was created and is minted. Holders return their tokens to it."],
   "locker": ["Locker", "The part of BTokenGUI where tokens are sold and bought for bitcoin."],
@@ -21,9 +22,9 @@ const GLOSSARY = {
   "node": ["Node", "The program that connects a user to the BToken network and the Bitcoin network."],
   "offer": ["Offer", "Custom tokens sent to an account that does not accept them yet. They stay on the sender's account until the receiver accepts them or the sender retracts them."],
   "redeeming": ["Redeeming", "Returning tokens to the issuer in exchange for what the issuer has promised."],
-  "rent": ["Rent", "What an account pays in BToken for the space it takes up on all computers of the network, about every two weeks. An account that has no BToken left for it is deleted, and its custom tokens return to their issuers."],
+  "rent": ["Rent", "What an account pays in BToken for the space it takes up on all computers of the network, about every two weeks. An account that has no BToken left for it is deleted together with its custom tokens."],
   "retracting": ["Retracting", "Taking back an offer that the receiver has not accepted yet."],
-  "revoking": ["Revoking", "Ending the acceptance of a custom token. It destroys the balance of that token on the account."],
+  "revoking": ["Revoking", "Ending the acceptance of a custom token. It destroys the balance of that token on the account. An issuer who revokes their own custom token ends it."],
   "satoshi": ["Satoshi", "The smallest unit of bitcoin. 100,000,000 satoshis make one bitcoin."],
   "stablecoin": ["Stablecoin", "A custom token whose issuer promises to pay a fixed amount of money, such as one dollar, for each returned token."],
   "terms": ["Terms", "A file with the issuer's general terms and conditions. The file stays outside the BToken chain, which stores only a hash of it, so that anyone can check whether a file is the right one."],
@@ -35,14 +36,11 @@ function showDefinition(link) {
   const [term, definition] = GLOSSARY[link.hash.slice(1)];
   const popover = document.getElementById("definition") ?? document.body.appendChild(document.createElement("div"));
   const heading = document.createElement("strong");
-  const all = document.createElement("a");
 
   popover.id = "definition";
   popover.popover = "auto";
   heading.textContent = term;
-  all.href = link.href;
-  all.textContent = "Glossary";
-  popover.replaceChildren(heading, document.createElement("br"), definition + " ", all);
+  popover.replaceChildren(heading, document.createElement("br"), definition);
   popover.showPopover();
 
   const place = link.getClientRects()[0];
