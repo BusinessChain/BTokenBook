@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The BToken Consensus Algorithm</title>
+<link rel="stylesheet" href="Book.css">
+<script src="Glossary.js"></script>
+</head>
+<body>
+<p class="book"><a href="index.html">The BToken/Bitcoin Protocol Stack and its Applications</a></p>
+<h1 style="color: #e67300">The BToken Consensus Algorithm</h1>
+<p>This chapter is for experts. It adds the details to the chapter <a href="Mining.html">BToken Mining</a>, which shows how the protocol selects an anchor token.</p>
+
+<h2>The anchor token in Bitcoin</h2>
+<section id="anchor-token">
+<p>With an <a class="term" href="Glossary.html#anchor-token">anchor token</a>, a BToken miner proposes a new block. It is a Bitcoin transaction that carries the <a class="term" href="Glossary.html#hash">hash</a> of this block.</p>
+<div class="table">
+<table class="fitted">
+<caption>Anchor token layout</caption>
+<colgroup span="3" style="border: 2px solid var(--ink-soft)"></colgroup>
+<tr><th rowspan="2">Input<br>P2PKH</th><th>Value</th><td>50,000 satoshis</td></tr>
+<tr><th>Address</th><td>1MzR8t&hellip;Qe4vLk</td></tr>
+<tr><th rowspan="5">Output 1<br>OP_RETURN</th><th>Value</th><td>0 satoshis</td></tr>
+<tr><th>Protocol</th><td>BTK</td></tr>
+<tr><th>Token ID</th><td>BTK</td></tr>
+<tr><th>New block</th><td class="computed">4C81E2&hellip;0A9D37</td>
+<td class="source" rowspan="2" style="position: relative; min-width: 190px">
+<svg class="diagram" viewBox="0 0 190 84" role="img" aria-label="Your new block follows the previous block on the BToken chain. Each of the two blocks goes through a hash, whose result is written into the field of the same name." style="position: absolute; left: 0; top: calc(50% - 42px); width: 190px; height: 84px">
+<path class="axis" d="M134 35 V49"/>
+<g class="box">
+<rect x="80" y="7" width="108" height="28" rx="6"/>
+<rect x="80" y="49" width="108" height="28" rx="6"/>
+</g>
+<path class="flow" style="stroke: #3f6f9f" stroke-dasharray="0.1 5" stroke-linecap="round" d="M74 21 H15 M74 63 H15"/>
+<path class="computed" d="M13 15 V27 L2 21 Z M13 57 V69 L2 63 Z"/>
+<g text-anchor="middle">
+<text x="44" y="13">hash</text>
+<text x="44" y="55">hash</text>
+<text x="134" y="26">your new block</text>
+<text x="134" y="68">previous block</text>
+</g>
+</svg>
+</td></tr>
+<tr><th>Previous block</th><td class="computed">B205F7&hellip;6E13C8</td></tr>
+<tr><th rowspan="2">Output 2<br>P2PKH</th><th>Value</th><td>49,400 satoshis</td></tr>
+<tr><th>Address</th><td>1MzR8t&hellip;Qe4vLk</td></tr>
+</table>
+</div>
+<p>Like every Bitcoin transaction, an anchor token has inputs and outputs. The input is some of your bitcoin. Output 1 has the type <a class="term" href="Glossary.html#op-return">OP_RETURN</a>, which holds data instead of bitcoin. The fields Protocol and Token ID tell every node that this transaction is an anchor token for the BToken chain, and the two hashes name your new block and the block it follows. Output 2 has the type <a class="term" href="Glossary.html#p2pkh">P2PKH</a>, a payment to an address, and returns the rest of your bitcoin to you. What is missing between input and outputs, here 600 <a class="term" href="Glossary.html#satoshi">satoshis</a>, is the fee.</p>
+</section>
+
+<h2>Choosing between two branches</h2>
+<section id="branches">
+<p>The selection does not depend on which block an anchor token builds on. So two selected blocks can build on the same previous block, for example when a miner had not yet received the newest block. The BToken chain then splits into two branches.</p>
+<p>The nodes follow the longer branch. If both are equally long, a node stays on the branch it already follows, until one of them grows longer. Only blocks that a node has received and checked count. So nobody can make a branch longer with blocks that they hold back or that break a rule of the protocol.</p>
+</section>
+</body>
+</html>

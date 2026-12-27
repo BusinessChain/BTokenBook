@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BToken Mining</title>
+<link rel="stylesheet" href="Book.css">
+<script src="Glossary.js"></script>
+</head>
+<body>
+<p class="book"><a href="index.html">The BToken/Bitcoin Protocol Stack and its Applications</a></p>
+<h1 style="color: #e67300">BToken Mining</h1>
+
+<h2>Becoming a BToken miner</h2>
+<section id="opening">
+<p>If you have a computer or a smartphone, you can become a BToken miner. You propose the next <a class="term" href="Glossary.html#block">block</a> of the <a class="term" href="Glossary.html#btoken-chain">BToken chain</a> and pay a small bitcoin fee for each proposal. The protocol selects one of the proposed blocks, so most proposals are not selected. If yours is, you receive the newly created <a class="term" href="Glossary.html#btoken">btokens</a>.</p>
+<p>The network needs miners because no company or person is in charge of the BToken chain, and yet somebody has to put the waiting <a class="term" href="Glossary.html#btoken-transaction">BToken transactions</a> into the next block. For this work, the miner who adds the block receives the <a class="term" href="Glossary.html#block-reward">block reward</a>, which includes btokens that the protocol newly creates with each block.</p>
+<p>Nobody has to admit you. To start, all you need is a little bitcoin. Your first block reward opens your <a class="term" href="Glossary.html#account">account</a> on the BToken chain.</p>
+</section>
+
+<h2>The anchor token</h2>
+<section id="anchor-token">
+<p>Your computer or smartphone runs a <a class="term" href="Glossary.html#node">node</a>. If you start the miner, it collects waiting BToken transactions into a block of your own. Then it sends a small Bitcoin transaction that carries the <a class="term" href="Glossary.html#hash">hash</a> of the new block. This Bitcoin transaction is your <a class="term" href="Glossary.html#anchor-token">anchor token</a>.</p>
+<p>Once a Bitcoin block contains your anchor token, its fee is spent, whether your block is selected or not. The fee goes to the Bitcoin miners. When Bitcoin is little used, an anchor token costs about 600 <a class="term" href="Glossary.html#satoshi">satoshis</a>. At a price of 100,000 dollars for one bitcoin, that is about 60 cents. When many people use Bitcoin at the same time, it costs more.</p>
+<p>Making an anchor token takes hardly any computing power. In Bitcoin mining, special machines compute without pause, and their electricity is the price of taking part. In BToken mining, the price is the fee.</p>
+<p>You decide how much bitcoin to spend per ten minutes, and your node spreads your anchor tokens over this time. If an anchor token pays too low a fee, no Bitcoin block takes it in. It then costs you nothing, and your node replaces it with a new one at a higher fee. In Bitcoin, this is called <a class="term" href="Glossary.html#replace-by-fee">replace-by-fee</a>, or RBF.</p>
+</section>
+
+<h2>How the protocol selects a block</h2>
+<section id="selection">
+<p>About every ten minutes, the Bitcoin chain gets a new block. From the anchor tokens in this block, the protocol selects one. For each anchor token, every node hashes three values together: the hash of the Bitcoin block and the two hashes in the anchor token, of the new and of the previous BToken block. The result is a number, and the anchor token with the lowest number is selected. In the picture, each block shows its <a class="term" href="Glossary.html#block-height">block height</a>, and your anchor tokens and your block are blue.</p>
+
+<figure>
+<svg class="diagram" viewBox="0 0 540 550" role="img" aria-label="Four Bitcoin blocks, one below the other, with rising block heights. Each has its block hash as a header, and three of them contain anchor tokens, each with the hash of its new block and of the previous block. The block hash and the two hashes of an anchor token go together through a hash, and the anchor token with the lowest result is selected and adds its new block to the BToken chain. In the first Bitcoin block, your anchor token has the result 71D0, and the one with the lower result 2380 is selected. The second contains no anchor token of yours, and the one with the result 64A1 is selected. The third contains no anchor token, so the BToken chain gets no new block. In the fourth, your anchor token has the result 12FE and is selected, so the BToken block with the height 41,003 is yours. The anchor tokens of each Bitcoin block name the block selected before them as the previous block.">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5 2 L10 5 L5 8 Z"/></marker>
+</defs>
+<path class="axis" d="M480 135 V221 M120 162 V180 M120 290 V308 M480 263 V477 M120 390 V408"/>
+<g class="box">
+<rect x="5" y="24" width="230" height="138" rx="6"/>
+<rect x="425" y="93" width="110" height="42" rx="6"/>
+<rect x="5" y="180" width="230" height="110" rx="6"/>
+<rect x="425" y="221" width="110" height="42" rx="6"/>
+<rect x="5" y="308" width="230" height="82" rx="6"/>
+<rect x="5" y="408" width="230" height="138" rx="6"/>
+<rect class="computed" x="425" y="477" width="110" height="42" rx="6"/>
+</g>
+<g style="fill: var(--paper); stroke: var(--ink-soft)">
+<rect class="computed" x="13" y="75" width="214" height="22" rx="3"/>
+<rect x="13" y="103" width="214" height="22" rx="3"/>
+<rect x="13" y="131" width="214" height="22" rx="3"/>
+<rect x="13" y="231" width="214" height="22" rx="3"/>
+<rect x="13" y="259" width="214" height="22" rx="3"/>
+<rect x="13" y="459" width="214" height="22" rx="3"/>
+<rect class="computed" x="13" y="487" width="214" height="22" rx="3"/>
+<rect x="13" y="515" width="214" height="22" rx="3"/>
+</g>
+<path class="flow" style="stroke: #3f6f9f" stroke-dasharray="0.1 5" stroke-linecap="round" d="M238 58 H262 V142 M230 86 H294 M230 114 H294 M230 142 H294 M238 214 H262 V270 M230 242 H294 M230 270 H294 M238 442 H262 V526 M230 470 H294 M230 498 H294 M230 526 H294"/>
+<path class="computed" d="M294 81 V91 L303 86 Z M294 109 V119 L303 114 Z M294 137 V147 L303 142 Z M294 237 V247 L303 242 Z M294 265 V275 L303 270 Z M294 465 V475 L303 470 Z M294 493 V503 L303 498 Z M294 521 V531 L303 526 Z"/>
+<g style="fill: var(--paper); stroke: #3f6f9f; stroke-width: 1.5">
+<circle cx="262" cy="86" r="7"/>
+<circle cx="262" cy="114" r="7"/>
+<circle cx="262" cy="142" r="7"/>
+<circle cx="262" cy="242" r="7"/>
+<circle cx="262" cy="270" r="7"/>
+<circle cx="262" cy="470" r="7"/>
+<circle cx="262" cy="498" r="7"/>
+<circle cx="262" cy="526" r="7"/>
+<path style="stroke: var(--ink)" d="M258 86 H266 M262 82 V90 M258 114 H266 M262 110 V118 M258 142 H266 M262 138 V146 M258 242 H266 M262 238 V246 M258 270 H266 M262 266 V274 M258 470 H266 M262 466 V474 M258 498 H266 M262 494 V502 M258 526 H266 M262 522 V530"/>
+</g>
+<g text-anchor="middle" style="font-weight: 600">
+<text x="120" y="14">Bitcoin chain</text>
+<text x="480" y="14">BToken chain</text>
+</g>
+<text x="120" y="44" text-anchor="middle" style="font-weight: 600">height: 1,012,001</text><text x="120" y="62" text-anchor="middle">hash: 0000&hellip;9E3B</text>
+<text x="20" y="90" style="fill: #ffffff">previous B205&hellip;</text><text x="142" y="90" style="fill: #ffffff">new 4C81&hellip;</text>
+<text x="20" y="118">previous B205&hellip;</text><text x="142" y="118">new D93A&hellip;</text>
+<text x="20" y="146">previous B205&hellip;</text><text x="142" y="146">new 16F7&hellip;</text>
+<text x="120" y="200" text-anchor="middle" style="font-weight: 600">height: 1,012,002</text><text x="120" y="218" text-anchor="middle">hash: 0000&hellip;41C6</text>
+<text x="20" y="246">previous D93A&hellip;</text><text x="142" y="246">new E50B&hellip;</text>
+<text x="20" y="274">previous D93A&hellip;</text><text x="142" y="274">new 7A2C&hellip;</text>
+<text x="120" y="328" text-anchor="middle" style="font-weight: 600">height: 1,012,003</text><text x="120" y="346" text-anchor="middle">hash: 0000&hellip;6B58</text>
+<text x="120" y="374" text-anchor="middle">no anchor token</text>
+<text x="120" y="428" text-anchor="middle" style="font-weight: 600">height: 1,012,004</text><text x="120" y="446" text-anchor="middle">hash: 0000&hellip;D27F</text>
+<text x="20" y="474">previous E50B&hellip;</text><text x="142" y="474">new 35E8&hellip;</text>
+<text x="20" y="502" style="fill: #ffffff">previous E50B&hellip;</text><text x="142" y="502" style="fill: #ffffff">new C614&hellip;</text>
+<text x="20" y="530">previous E50B&hellip;</text><text x="142" y="530">new 09BD&hellip;</text>
+<text x="307" y="66">hash</text>
+<text x="307" y="90">71D0&hellip;</text>
+<text x="307" y="118" style="font-weight: 600; fill: var(--accent)">2380&hellip;</text>
+<text x="307" y="146">58B4&hellip;</text>
+<text x="307" y="246" style="font-weight: 600; fill: var(--accent)">64A1&hellip;</text>
+<text x="307" y="274">90F3&hellip;</text>
+<text x="307" y="474">47A9&hellip;</text>
+<text x="307" y="502" style="font-weight: 600; fill: var(--accent)">12FE&hellip;</text>
+<text x="307" y="530">8135&hellip;</text>
+<g text-anchor="middle">
+<text x="480" y="110">height: 41,001</text><text x="480" y="127">hash: D93A&hellip;</text>
+<text x="480" y="238">height: 41,002</text><text x="480" y="255">hash: E50B&hellip;</text>
+<text x="480" y="494" style="fill: #ffffff">height: 41,003</text><text x="480" y="511" style="fill: #ffffff">hash: C614&hellip;</text>
+</g>
+<g class="flow" marker-end="url(#arrow)">
+<path d="M362 114 H421"/>
+<path d="M362 242 H421"/>
+<path d="M362 498 H421"/>
+</g>
+<g style="fill: var(--accent)">
+<text x="390" y="108" text-anchor="middle">selected</text>
+<text x="390" y="236" text-anchor="middle">selected</text>
+<text x="390" y="492" text-anchor="middle">selected</text>
+</g>
+</svg>
+</figure>
+
+<p>All nodes compute the same numbers, so they agree on the selected anchor token without asking anybody. Nobody can know the numbers in advance, because the hash of a Bitcoin block is unknown until the block is found. For experts, the chapter <a href="Consensus.html">The BToken Consensus Algorithm</a> adds the format of the anchor token and what happens when the BToken chain splits.</p>
+<p>The protocol treats all anchor tokens equally, whatever fee they paid. If one of ten anchor tokens in every Bitcoin block is yours, it is selected in one of ten blocks on average. If a Bitcoin block contains no anchor token at all, like block 1,012,003 in the picture, the BToken chain gets no new block.</p>
+
+<h3>Why Bitcoin miners make BToken stronger</h3>
+<p>Bitcoin miners have an advantage in this selection. Whoever creates a Bitcoin block decides which transactions it contains. So a Bitcoin miner who also mines BToken can put only their own anchor tokens into the block and leave out all others. Your anchor token can be selected only in the blocks of Bitcoin miners who let the anchor tokens of others in.</p>
+<p>This is expected, and it is good news for everyone who uses BToken. As BToken mining is more profitable for Bitcoin miners than for others, they have an incentive to start with it, and it spreads faster among them. If every BToken miner were also a Bitcoin miner, the BToken network could be just as decentralized as Bitcoin itself: just as hard for a single person or company to control.</p>
+</section>
+
+<h2>The block reward</h2>
+<section id="reward">
+<p>If your anchor token is selected, your node sends your block to the other nodes. They check it, and it becomes the next block of the BToken chain. So keep your node online while you mine. If it does not deliver the block, or if the block breaks a rule of the protocol, the network skips it. With the next Bitcoin block, the other miners then mine a rival block in its place, and you get no block reward.</p>
+<p>The block reward consists of newly created btokens, the <a class="term" href="Glossary.html#fee">fees</a> of all BToken transactions in the block, and the <a class="term" href="Glossary.html#rent">rent</a> that accounts pay with this block. At first, 200 BTK are created with each block. This number halves every 52,500 blocks, which is about once a year, so there will never be more than 21 million BTK.</p>
+<p>As in Bitcoin, no block of the BToken chain is ever completely final. The nodes can still replace the newest blocks with others, for example when the Bitcoin chain replaces the block that contains your anchor token. But with every block that follows yours, this becomes less likely, which is called <a class="term" href="Glossary.html#probabilistic-finality">probabilistic finality</a>.</p>
+</section>
+</body>
+</html>
