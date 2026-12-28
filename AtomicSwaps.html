@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atomic Swaps</title>
+<link rel="stylesheet" href="Book.css">
+<script src="Glossary.js"></script>
+</head>
+<body>
+<p class="book"><a href="index.html">The BToken/Bitcoin Protocol Stack and its Applications</a></p>
+<h1 style="color: #e67300">Atomic Swaps</h1>
+
+<h2>Why buyer and seller need an atomic swap</h2>
+<section id="motive">
+<p><a href="Mining.html">Mining</a> creates <a class="term" href="Glossary.html#btoken">btokens</a>, so the first btokens that anyone buys come from miners. A BToken miner has spent bitcoin on <a class="term" href="Glossary.html#anchor-token">anchor tokens</a> to mine btokens, and now wants to sell these btokens for bitcoin. A buyer wants btokens, because it takes some to open an <a class="term" href="Glossary.html#account">account</a> on the <a class="term" href="Glossary.html#btoken-chain">BToken chain</a>. An account enables its owner to create their own <a class="term" href="Glossary.html#custom-token">custom tokens</a>, as we will see in the next chapter.</p>
+<p>The seller and the buyer do not know each other, so the buyer does not want to pay before the btokens arrive, and the seller does not want to send them before the bitcoin payment arrives. If the buyer pays the bitcoin first, the seller may keep both the bitcoin and the btokens. If the seller sends the btokens first, the buyer may never pay.</p>
+<p>The usual way out is a third party, somebody in between whom both trust. An example is an exchange, a company that holds the money and the goods of both sides during the trade. Both sides have to register with the exchange, it charges for its service, and both can lose what they have handed over if it fails or cheats.</p>
+<p>In an <a class="term" href="Glossary.html#atomic-swap">atomic swap</a>, the BToken protocol takes the place of the third party. Since every BToken <a class="term" href="Glossary.html#node">node</a> also reads the Bitcoin chain, the network protocol can orchestrate an exchange of bitcoin for btokens without any further intermediary.</p>
+<p>The buyer needs only bitcoin to start: if the buyer has no account yet, the purchased btokens open it.</p>
+</section>
+
+<h2>The four stages of an atomic swap</h2>
+<section id="stages">
+<p>In this example, the seller sells 10'000 BTK for one bitcoin (1 BTC) and keeps the atomic swap open for 144 Bitcoin <a class="term" href="Glossary.html#block">blocks</a>, the maximum the protocol allows. This is the reservation window. Once a buyer has reserved the atomic swap on the Bitcoin chain, they have 18 BToken blocks of time to pay, the payment window. In the figure, all heights are relative: we count the blocks of both chains from the creation of the atomic swap, to which we assign height 0.</p>
+<p>In the time line, the BToken chain grows more slowly than the Bitcoin chain: it has reached only height 8 when the Bitcoin chain reaches height 10. This can happen because each Bitcoin block adds at most one block to the BToken chain, and some add none. For example, such a Bitcoin block contains no <a class="term" href="Glossary.html#anchor-token">anchor token</a>, or the miner whose block the protocol selects does not deliver a valid block.</p>
+<p>An orange dot marks the block that starts a stage, and so shows which of the two chains triggers it. The reservation in Bitcoin block 10 closes the reservation window, and the payment in Bitcoin block 19 closes the payment window, so the rest of each window is only a dashed outline. Without this payment, the payment window would continue until BToken block 26. After that, the reservation window would open again, from Bitcoin block 35 to 144, and anyone could send a new reservation.</p>
+<figure id="overview">
+<svg class="diagram" viewBox="0 22 540 184" role="img" aria-label="A time line from left to right with the Bitcoin chain above and the BToken chain below. All heights are relative to the creation of the atomic swap. Dashed lines across both chains separate the four stages. An orange dot marks the block that starts each stage: a BToken block for Lock and Release, a Bitcoin block for Reserve and Pay. The stage Lock runs from Bitcoin block 0 and BToken block 0 to the reservation in Bitcoin block 10. The stage Reserve runs from there to the payment in Bitcoin block 19. The stage Pay runs from there to BToken block 16, which is anchored in Bitcoin block 22. The stage Release starts with BToken block 16. The reservation window ends with Bitcoin block 144. The payment window is 18 BToken blocks, from block 8 to block 26, so Bitcoin block 34 is the last one that can contain the payment. The reservation in Bitcoin block 10 closes the reservation window, and the payment in Bitcoin block 19 closes the payment window, so the rest of each is only a dashed outline. A dashed arrow from BToken block 26 to the reservation window shows that it reopens if the buyer has not paid.">
+<defs>
+<linearGradient id="fade"><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<mask id="fading"><rect x="312" y="45" width="84" height="141" fill="url(#fade)"/></mask>
+</defs>
+<path class="axis" d="M80 53 H440 M452 53 H535 M80 178 H440 M452 178 H535"/>
+<path class="axis" d="M437 59 L443 47 M449 59 L455 47 M437 184 L443 172 M449 184 L455 172"/>
+<g style="fill: var(--ink-soft)" fill-opacity="0">
+<rect class="stage" x="110" y="45" width="76" height="141"/>
+<rect class="stage" x="186" y="45" width="76" height="141"/>
+<rect class="stage" x="262" y="45" width="50" height="141"/>
+<rect class="stage" x="312" y="45" width="84" height="141" mask="url(#fading)"/>
+</g>
+<path class="divider" d="M110 85 V178 M186 53 V63 M186 85 V148 M186 170 V178 M262 53 V63 M262 85 V148 M262 170 V178 M312 53 V63 M312 85 V148 M312 170 V178 M110 53 V63"/>
+<g class="box" style="fill: var(--accent); fill-opacity: 0.2; stroke: var(--accent); stroke-opacity: 0.45">
+<path d="M186 63 H110 V85 H186 M262 148 H186 V170 H262"/>
+<path style="fill: none" stroke-dasharray="4 3" d="M186 63 H440 M186 85 H440 M452 63 H495 V85 H452 M262 148 H408 V170 H262"/>
+</g>
+<path class="flow" style="stroke-width: 1.5" stroke-dasharray="4 3" d="M408 148 V95"/>
+<path style="fill: var(--accent)" d="M403 96 H413 L408 86 Z"/>
+<text x="416" y="121" style="fill: var(--accent)">Reopens if not paid</text>
+<g style="fill: var(--ink-soft)">
+<circle cx="110" cy="53" r="4"/>
+<circle cx="312" cy="53" r="4"/>
+<circle cx="408" cy="53" r="4"/>
+<circle cx="495" cy="53" r="4"/>
+<circle cx="186" cy="178" r="4"/>
+<circle cx="262" cy="178" r="4"/>
+<circle cx="408" cy="178" r="4"/>
+</g>
+<g style="fill: light-dark(#e67300, #ff7f27)">
+<circle cx="110" cy="178" r="6"/>
+<circle cx="186" cy="53" r="6"/>
+<circle cx="262" cy="53" r="6"/>
+<circle cx="312" cy="178" r="6"/>
+</g>
+<g style="font-weight: 600">
+<text x="5" y="57">Bitcoin chain</text>
+<text x="5" y="121">Stage Atomic Swap</text>
+<text x="5" y="182">BToken chain</text>
+</g>
+<text x="5" y="39">Relative height</text>
+<text x="5" y="199">Relative height</text>
+<g text-anchor="middle">
+<text x="110" y="39">0</text>
+<text x="186" y="39">10</text>
+<text x="262" y="39">19</text>
+<text x="312" y="39">22</text>
+<text x="408" y="39">34</text>
+<text x="495" y="39">144</text>
+<text class="stage" x="148" y="121">Lock</text>
+<text class="stage" x="224" y="121">Reserve</text>
+<text class="stage" x="287" y="121">Pay</text>
+<text class="stage" x="351" y="121">Release</text>
+<text x="110" y="199">0</text>
+<text x="186" y="199">8</text>
+<text x="262" y="199">15</text>
+<text x="312" y="199">16</text>
+<text x="408" y="199">26</text>
+</g>
+<g text-anchor="middle" style="fill: var(--accent)">
+<text x="270" y="78">Reservation window: 144 Bitcoin blocks</text>
+<text x="297" y="163">Payment window: 18 BToken blocks</text>
+</g>
+</svg>
+</figure>
+
+<h3>Stage: Lock</h3>
+<p>The seller chooses the amount of btokens that gets locked in the atomic swap, the price in bitcoin and the reservation window, and creates the atomic swap with a <a class="term" href="Glossary.html#btoken-transaction">BToken transaction</a>. The protocol then computes the ID of this atomic swap:</p>
+<div class="table">
+<table class="fitted">
+<caption style="padding-right: 80px">Atomic swap layout</caption>
+<colgroup span="2" style="border: 2px solid var(--ink-soft)"></colgroup>
+<tr><th>Type</th><td>SWP</td>
+<td class="source" rowspan="6" style="position: relative; min-width: 80px">
+<svg class="diagram" viewBox="0 0 80 100" preserveAspectRatio="none" role="img" aria-label="A brace spans the values of all fields from Type to Reservation window. They go together through a hash, whose result is the ID." style="position: absolute; left: 0; top: 0; width: 80px; height: 100%">
+<g class="flow" style="stroke: #3f6f9f">
+<path vector-effect="non-scaling-stroke" d="M5 1 Q13 1 13 4 V38.7 Q13 41.7 21 41.7 Q13 41.7 13 44.7 V79.3 Q13 82.3 5 82.3"/>
+<path vector-effect="non-scaling-stroke" stroke-dasharray="0.1 5" stroke-linecap="round" d="M26 41.7 H70 V91.7 H15"/>
+</g>
+</svg>
+<svg class="diagram" viewBox="0 0 80 20" aria-hidden="true" style="position: absolute; left: 0; top: calc(41.7% - 24px); width: 80px; height: 20px">
+<text x="48" y="15" text-anchor="middle">Hash</text>
+</svg>
+<svg class="diagram" viewBox="0 0 80 12" aria-hidden="true" style="position: absolute; left: 0; top: calc(91.7% - 6px); width: 80px; height: 12px">
+<path class="computed" d="M13 0 V12 L2 6 Z"/>
+</svg>
+</td></tr>
+<tr><th>Seller&rsquo;s account</th><td class="entered">1BvK3n&hellip;Ty8WcP</td></tr>
+<tr><th>Amount</th><td class="entered">10'000 BTK</td></tr>
+<tr><th>Price</th><td class="entered">1 BTC</td></tr>
+<tr><th>Reservation window</th><td class="entered">144 Bitcoin blocks</td></tr>
+<tr><th>ID</th><td class="computed">8E41B7&hellip;D3092F</td></tr>
+</table>
+</div>
+<p>The ID is a <a class="term" href="Glossary.html#hash">hash</a> of these fields and a few others of the transaction, such as the fee. With it, the buyer later identifies this atomic swap in the reservation and in the payment.</p>
+<p>In the time line, BToken block 0 contains this transaction. The 10'000 BTK leave the seller&rsquo;s account, and the protocol locks them in the atomic swap. The seller can neither spend them nor take them back early, so the buyer can rely on them being there. The reservation window starts with Bitcoin block 0, which contains the anchor token of BToken block 0, and ends with Bitcoin block 144. The seller can choose a length from 12 to 144 Bitcoin blocks. If nobody reserves the atomic swap during this window, the 10'000 BTK return to the seller&rsquo;s account by themselves. The seller has then lost only the <a class="term" href="Glossary.html#fee">fee</a> and can create a new atomic swap.</p>
+
+<h3>Stage: Reserve</h3>
+<p>In order to apply as the buyer of the atomic swap, the buyer places a reservation token in a Bitcoin block. This can be any Bitcoin block of the reservation window, from block 0 to block 144. In our example, it is block 10. The reservation token is a Bitcoin transaction that reserves the atomic swap:</p>
+<div class="table">
+<table class="fitted">
+<caption>Reservation layout</caption>
+<colgroup span="2" style="border: 2px solid var(--ink-soft)"></colgroup>
+<tr><th>Type</th><td>RSV</td></tr>
+<tr><th>ID Atomic Swap</th><td class="computed">8E41B7&hellip;D3092F</td></tr>
+<tr><th>Buyer&rsquo;s address</th><td class="entered">1Hq5Wf&hellip;Zn3RdJ</td></tr>
+</table>
+</div>
+<p>The first valid reservation in the Bitcoin chain counts, and while it runs, nobody else can reserve. The protocol ignores any other reservation during this time, and it does not become valid later either.</p>
+<p>The buyer can reserve quickly to secure a good offer, because a reservation costs only the Bitcoin fee. The fee is spent even if somebody else was faster. The reservation also determines where the btokens will go: to the buyer&rsquo;s <a class="term" href="Glossary.html#address">address</a>, but on the BToken chain.</p>
+<p>A reservation always grants the buyer a full payment window of 18 BToken blocks, no matter when within the reservation window the buyer makes it. In our example, the payment window lasts from BToken block 8 to block 26. If no BToken block were anchored in Bitcoin block 10, the payment window would start with the next BToken block.</p>
+<p>The buyer&rsquo;s wallet says when it is safe to pay. For experts, the chapter <a href="Consensus.html#safe-payment">The BToken Consensus Algorithm</a> explains how long the buyer should wait, and why.</p>
+<p>Once it is safe to pay, the buyer should pay as quickly as possible, so that the payment is under no circumstances late. If the buyer pays too late, the seller gets the bitcoin, but the buyer gets no btokens. The protocol cannot send the bitcoin back, because it goes directly to the seller and a Bitcoin payment cannot be undone. Whether the buyer gets it back then depends on the good faith of the seller alone.</p>
+<p>The buyer has to reckon that every Bitcoin block adds a BToken block, so that the payment window ends 18 Bitcoin blocks after the reservation. In our example, the payment should therefore be in the Bitcoin chain before block 28.</p>
+<p>If the buyer does not pay in time, the reservation ends, and anyone can reserve the atomic swap again until Bitcoin block 144. If the reservation window is already over by then, the btokens return to the seller.</p>
+
+<h3>Stage: Pay</h3>
+<p>The buyer now places the payment in Bitcoin block 19. This second Bitcoin transaction pays 1 BTC directly to the seller&rsquo;s own address:</p>
+<div class="table">
+<table class="fitted">
+<caption>Payment layout</caption>
+<colgroup span="2" style="border: 2px solid var(--ink-soft)"></colgroup>
+<tr><th>Type</th><td>PAY</td></tr>
+<tr><th>ID Atomic Swap</th><td class="computed">8E41B7&hellip;D3092F</td></tr>
+<tr><th>Buyer&rsquo;s address</th><td>1Hq5Wf&hellip;Zn3RdJ</td></tr>
+<tr><th>Seller&rsquo;s address</th><td>1BvK3n&hellip;Ty8WcP</td></tr>
+<tr><th>Amount</th><td>1 BTC</td></tr>
+</table>
+</div>
+<p>When paying, the buyer sets a maximum fee. As long as no Bitcoin block takes the payment in, the buyer&rsquo;s <a class="term" href="Glossary.html#node">node</a> raises the fee up to this maximum. If the payment is still in no Bitcoin block when the payment window ends, the node tries to cancel it, so that the buyer keeps the bitcoin. The node therefore has to stay online until a Bitcoin block contains the payment.</p>
+
+<h3>Stage: Release</h3>
+<p>After the payment, usually with the next BToken block, the protocol releases the 10'000 BTK to the buyer&rsquo;s account. This can take a while: in our example, the Bitcoin blocks 20 and 21 add no BToken block, so the release comes with BToken block 16, which is anchored in Bitcoin block 22. Neither the seller nor the buyer has to do anything for this, so the seller cannot keep the btokens after being paid.</p>
+</section>
+<script>
+const overview = document.getElementById("overview");
+const headings = [...document.querySelectorAll("#stages h3")];
+
+function showStage() {
+  const { top, bottom } = overview.getBoundingClientRect();
+  const isAtEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+  const index = top > 0 ? -1 : headings.filter(heading => isAtEnd || heading.getBoundingClientRect().top < (bottom + innerHeight) / 2).length - 1;
+
+  overview.querySelectorAll(".stage").forEach((part, i) => part.classList.toggle("current", i % headings.length === index));
+}
+
+document.addEventListener("scroll", showStage);
+showStage();
+</script>
+</body>
+</html>

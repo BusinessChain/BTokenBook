@@ -18,7 +18,7 @@ body {
   padding: 3rem 1.25rem 6rem;
   background: var(--paper);
   color: var(--ink);
-  font: 1.0625rem/1.65 Georgia, "Times New Roman", serif;
+  font: 1.0625rem/1.65 Calibri, system-ui, sans-serif;
 }
 
 h1, h2, h3, .steps b, table, .result::before, .prevents::before, .book {
@@ -164,7 +164,7 @@ th {
 
 caption {
   margin-bottom: 0.5rem;
-  text-align: left;
+  text-align: center;
   font-weight: 600;
 }
 
@@ -228,6 +228,29 @@ figure {
   fill: var(--ink);
 }
 
+#overview {
+  z-index: 1;
+  padding: 0.75rem 0;
+  background: var(--paper);
+}
+
+@media screen and (min-height: 30rem) {
+  #overview {
+    position: sticky;
+    top: 0;
+  }
+}
+
+@media screen {
+  .stage.current {
+    font-weight: 700;
+  }
+
+  rect.stage.current {
+    fill-opacity: 0.5;
+  }
+}
+
 .diagram .box {
   fill: var(--panel);
   stroke: var(--line);
@@ -268,6 +291,10 @@ figure {
 
   .diagram .note {
     font-size: 13px;
+  }
+
+  #overview .diagram {
+    font-size: 12px;
   }
 }
 

@@ -10,16 +10,16 @@
 <body>
 <p class="book"><a href="index.html">The BToken/Bitcoin Protocol Stack and its Applications</a></p>
 <h1 style="color: #e67300">The BToken Consensus Algorithm</h1>
-<p>This chapter is for experts. It adds the details to the chapter <a href="Mining.html">BToken Mining</a>, which shows how the protocol selects an anchor token.</p>
+<p>This chapter is for experts. It adds the details to the chapter <a href="Mining.html">BToken Mining</a>, which shows how the protocol selects an anchor token, and to the chapter <a href="AtomicSwaps.html">Atomic Swaps</a>.</p>
 
 <h2>The anchor token in Bitcoin</h2>
 <section id="anchor-token">
 <p>With an <a class="term" href="Glossary.html#anchor-token">anchor token</a>, a BToken miner proposes a new block. It is a Bitcoin transaction that carries the <a class="term" href="Glossary.html#hash">hash</a> of this block.</p>
 <div class="table">
 <table class="fitted">
-<caption>Anchor token layout</caption>
+<caption style="padding-right: 190px">Anchor token layout</caption>
 <colgroup span="3" style="border: 2px solid var(--ink-soft)"></colgroup>
-<tr><th rowspan="2">Input<br>P2PKH</th><th>Value</th><td>50,000 satoshis</td></tr>
+<tr><th rowspan="2">Input<br>P2PKH</th><th>Value</th><td>50'000 satoshis</td></tr>
 <tr><th>Address</th><td>1MzR8t&hellip;Qe4vLk</td></tr>
 <tr><th rowspan="5">Output 1<br>OP_RETURN</th><th>Value</th><td>0 satoshis</td></tr>
 <tr><th>Protocol</th><td>BTK</td></tr>
@@ -35,15 +35,15 @@
 <path class="flow" style="stroke: #3f6f9f" stroke-dasharray="0.1 5" stroke-linecap="round" d="M74 21 H15 M74 63 H15"/>
 <path class="computed" d="M13 15 V27 L2 21 Z M13 57 V69 L2 63 Z"/>
 <g text-anchor="middle">
-<text x="44" y="13">hash</text>
-<text x="44" y="55">hash</text>
-<text x="134" y="26">your new block</text>
-<text x="134" y="68">previous block</text>
+<text x="44" y="13">Hash</text>
+<text x="44" y="55">Hash</text>
+<text x="134" y="26">Your new block</text>
+<text x="134" y="68">Previous block</text>
 </g>
 </svg>
 </td></tr>
 <tr><th>Previous block</th><td class="computed">B205F7&hellip;6E13C8</td></tr>
-<tr><th rowspan="2">Output 2<br>P2PKH</th><th>Value</th><td>49,400 satoshis</td></tr>
+<tr><th rowspan="2">Output 2<br>P2PKH</th><th>Value</th><td>49'400 satoshis</td></tr>
 <tr><th>Address</th><td>1MzR8t&hellip;Qe4vLk</td></tr>
 </table>
 </div>
@@ -54,6 +54,19 @@
 <section id="branches">
 <p>The selection does not depend on which block an anchor token builds on. So two selected blocks can build on the same previous block, for example when a miner had not yet received the newest block. The BToken chain then splits into two branches.</p>
 <p>The nodes follow the longer branch. If both are equally long, a node stays on the branch it already follows, until one of them grows longer. Only blocks that a node has received and checked count. So nobody can make a branch longer with blocks that they hold back or that break a rule of the protocol.</p>
+</section>
+
+<h2>When it is safe to pay for an atomic swap</h2>
+<section id="safe-payment">
+<p>This section continues the example of the chapter <a href="AtomicSwaps.html">Atomic Swaps</a>. Since <a class="term" href="Glossary.html#probabilistic-finality">finality is probabilistic</a>, the buyer should not pay right after the reservation. It is advised to wait until at least 6 BToken blocks follow the one that created the atomic swap, and at least 2 Bitcoin blocks follow the one with the reservation. In our example, 8 BToken blocks already follow BToken block 0, so the buyer only has to wait for Bitcoin block 12. If an earlier reservation of the atomic swap has expired, the 6 BToken blocks count from the block with which it ended.</p>
+<p>If the BToken chain has split and another branch is almost as long, the buyer should wait longer. How long to wait is the buyer&rsquo;s own decision. The larger the amount, the more the waiting matters.</p>
+<p>The protocol also accepts an earlier payment, but the buyer is then more exposed to a <a class="term" href="Glossary.html#reorganization-attack">reorganization attack</a> on the BToken chain. In such an attack, a dishonest seller tries to replace the BToken blocks from block 0 on, so that the atomic swap disappears from the BToken chain. If this succeeds after the payment, the seller has the 10'000 BTK back and also keeps the bitcoin, because a Bitcoin payment cannot be undone.</p>
+<p>The 2 Bitcoin blocks protect the buyer from a change of the Bitcoin chain. If the Bitcoin network replaces the block with the buyer&rsquo;s reservation, the reservation of another buyer can come first in the new blocks. A buyer who has already paid then gets no btokens either.</p>
+</section>
+
+<h2>Blocking an atomic swap</h2>
+<section id="blocking">
+<p>Somebody can reserve an atomic swap without intending to pay, only to block the sale. The protocol cannot prevent this. But each reservation costs a Bitcoin fee, blocks the atomic swap for only 18 BToken blocks, and brings the blocker no btokens.</p>
 </section>
 </body>
 </html>
