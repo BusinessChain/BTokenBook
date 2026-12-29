@@ -140,7 +140,7 @@
 <p>A reservation always grants the buyer a full payment window of 18 BToken blocks, no matter when within the reservation window the buyer makes it. In our example, the payment window lasts from BToken block 8 to block 26. If no BToken block were anchored in Bitcoin block 10, the payment window would start with the next BToken block.</p>
 <p>The buyer&rsquo;s wallet says when it is safe to pay. For experts, the chapter <a href="Consensus.html#safe-payment">The BToken Consensus Algorithm</a> explains how long the buyer should wait, and why.</p>
 <p>Once it is safe to pay, the buyer should pay as quickly as possible, so that the payment is under no circumstances late. If the buyer pays too late, the seller gets the bitcoin, but the buyer gets no btokens. The protocol cannot send the bitcoin back, because it goes directly to the seller and a Bitcoin payment cannot be undone. Whether the buyer gets it back then depends on the good faith of the seller alone.</p>
-<p>The buyer has to reckon that every Bitcoin block adds a BToken block, so that the payment window ends 18 Bitcoin blocks after the reservation. In our example, the payment should therefore be in the Bitcoin chain before block 28.</p>
+<p>The buyer has to reckon that every Bitcoin block adds a BToken block, so that the payment window ends 18 Bitcoin blocks after the reservation. In our example, the payment should therefore be in Bitcoin block 28 at the latest.</p>
 <p>If the buyer does not pay in time, the reservation ends, and anyone can reserve the atomic swap again until Bitcoin block 144. If the reservation window is already over by then, the btokens return to the seller.</p>
 
 <h3>Stage: Pay</h3>
