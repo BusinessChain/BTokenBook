@@ -345,7 +345,7 @@
 <p>The farmer&rsquo;s account, with all fields of the maize token, takes up about 230 bytes, so it pays about 230 <a class="term" href="Glossary.html#bsat">bsats</a> every two weeks. If one btoken were worth 100 dollars, that would be less than one tenth of a cent.</p>
 <p>An account that has no btokens left for the rent is deleted. This concerns both sides:</p>
 <ul>
-<li>If a holder&rsquo;s account is deleted, the maize tokens on it are deleted too. The protocol records the account and the amount, so that the farmer can mint new tokens for the holder.</li>
+<li>If a holder&rsquo;s account is deleted, the maize tokens on it are deleted too. The protocol records the account and the amount for about two weeks, so that the farmer can mint new tokens for the holder. The holder should ask the farmer for them within this time.</li>
 <li>If the issuing account is deleted, the maize token itself ends. Its name becomes free for others, and holders can no longer send their tokens back to that account.</li>
 </ul>
 <p>So the farmer keeps enough btokens on the issuing account until the last sack is collected, and every holder does the same on their own account. Once all tokens are back, the farmer <a class="term" href="Glossary.html#revoking">revokes</a> the maize token. This removes it from the issuing account, and that is its regular end.</p>
