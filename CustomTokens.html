@@ -340,9 +340,9 @@
 <p>Returned tokens are out of circulation. If the farmer has more maize to sell, the farmer can sell them once more. Otherwise they simply stay on the issuing account, where they promise nothing to anyone.</p>
 <p>For the next harvest the farmer creates a new custom token, because the old one is final and names the old delivery period.</p>
 
-<h3>Rent, and how a token ends</h3>
-<p>Every account takes up space on all computers that keep the BToken chain, and pays for it with <a class="term" href="Glossary.html#rent">rent</a>. The rent is paid in btokens and is taken from the account by itself, about every two weeks. The more data an account stores, the higher its rent. The number of tokens does not matter: 1'000 maize tokens cost the same rent as one, while a further kind of custom token raises it.</p>
-<p>Still, the rent is tiny. About every two weeks, an account pays one <a class="term" href="Glossary.html#bsat">bsat</a> for each byte it stores, and 100'000'000 bsats make one btoken. The farmer&rsquo;s account, with all fields of the maize token, takes up about 230 bytes. That makes about 5'900 bsats a year, or 0.00006 BTK. If one btoken were worth 100 dollars, the farmer would pay less than one cent a year.</p>
+<h3 id="rent">Rent, and how a token ends</h3>
+<p>Every account pays a tiny <a class="term" href="Glossary.html#rent">rent</a> in btokens, which the chapter <a href="Wallet.html#rent">The Wallet</a> explains. The more data an account stores, the higher its rent. The number of tokens does not matter: 1'000 maize tokens cost the same rent as one, while a further kind of custom token raises it.</p>
+<p>The farmer&rsquo;s account, with all fields of the maize token, takes up about 230 bytes, so it pays about 230 <a class="term" href="Glossary.html#bsat">bsats</a> every two weeks. If one btoken were worth 100 dollars, that would be less than one tenth of a cent.</p>
 <p>An account that has no btokens left for the rent is deleted. This concerns both sides:</p>
 <ul>
 <li>If a holder&rsquo;s account is deleted, the maize tokens on it are deleted too. The protocol records the account and the amount, so that the farmer can mint new tokens for the holder.</li>

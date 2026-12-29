@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wallet</title>
+<link rel="stylesheet" href="Book.css">
+<script src="Glossary.js"></script>
+</head>
+<body>
+<p class="book"><a href="index.html">The BToken/Bitcoin Protocol Stack and its Applications</a></p>
+<h1 style="color: #e67300">The Wallet</h1>
+
+<h2>Account, Address and Key</h2>
+<section id="find-btokens">
+<p>The first <a class="term" href="Glossary.html#btoken">btokens</a> you receive open an <a class="term" href="Glossary.html#account">account</a> for you in the <a class="term" href="Glossary.html#btoken-database">BToken account database</a>. They can be a <a class="term" href="Glossary.html#block-reward">block reward</a>, btokens that you buy, or btokens that somebody sends you. The account records how many btokens you own, and all computers of the BToken network keep a copy of it. The <a class="term" href="Glossary.html#wallet">wallet</a> on your device gives you access to the account.</p>
+<p>Your wallet has a public <a class="term" href="Glossary.html#address">address</a>, and it works like an email address: you give it to others, and they use it to send you btokens, <a class="term" href="Glossary.html#custom-token">custom tokens</a> or bitcoin. To access your account, your wallet needs a secret key, which consists of <a class="term" href="Glossary.html#twelve-words">twelve words</a>. These twelve words must be kept secret and must not get lost.</p>
+
+<figure>
+<svg class="diagram" viewBox="0 0 540 288" role="img" aria-label="In the middle your device with the wallet. A random generator, shown by a dice, chooses the secret key of twelve words once. Arrows lead from the secret key to a backup on a sheet of paper on the left and back. The wallet computes the public address, shown by a QR code, from the secret key. On the right the BToken account database with many accounts, one behind the other, each with an address and a balance. The third account has the address of your wallet. Two more arrows show that the wallet sends to the accounts in the database and receives from them.">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5 2 L10 5 L5 8 Z"/></marker>
+</defs>
+<g class="box">
+<rect x="62" y="24" width="198" height="258" rx="6"/>
+<rect x="348" y="118" width="188" height="164" rx="6"/>
+</g>
+<rect x="386.5" y="137" width="111" height="42" rx="3" style="fill: color-mix(in srgb, var(--paper) 17%, var(--panel)); stroke: var(--ink-soft); stroke-opacity: 0.12"/>
+<text x="442" y="145.1" text-anchor="middle" style="font-size: 57%; fill-opacity: 0.16">Address: 1Rk6&hellip;b3Np</text>
+<rect x="382" y="148" width="120" height="42" rx="3" style="fill: color-mix(in srgb, var(--paper) 33%, var(--panel)); stroke: var(--ink-soft); stroke-opacity: 0.2"/>
+<text x="442" y="157.4" text-anchor="middle" style="font-size: 64%; fill-opacity: 0.26">Address: 1Mc4&hellip;h8Sv</text>
+<rect x="377.5" y="161" width="129" height="42" rx="3" style="fill: color-mix(in srgb, var(--paper) 50%, var(--panel)); stroke: var(--ink-soft); stroke-opacity: 0.3"/>
+<text x="442" y="171.2" text-anchor="middle" style="font-size: 71%; fill-opacity: 0.38">Address: 1Ft9&hellip;y2Jq</text>
+<rect x="373" y="175" width="138" height="42" rx="3" style="fill: color-mix(in srgb, var(--paper) 67%, var(--panel)); stroke: var(--ink-soft); stroke-opacity: 0.45"/>
+<text x="442" y="186.5" text-anchor="middle" style="font-size: 78%; fill-opacity: 0.52">Address: 1Pz3&hellip;e6Wd</text>
+<rect x="367.5" y="191" width="149" height="42" rx="3" style="fill: color-mix(in srgb, var(--paper) 83%, var(--panel)); stroke: var(--ink-soft); stroke-opacity: 0.6"/>
+<text x="442" y="203.9" text-anchor="middle" style="font-size: 85%; fill-opacity: 0.68">Address: 1K7f&hellip;Qx3b</text>
+<rect x="362" y="209" width="160" height="42" rx="3" style="fill: color-mix(in srgb, var(--paper) 100%, var(--panel)); stroke: var(--ink-soft); stroke-opacity: 0.8"/>
+<text x="442" y="222.7" text-anchor="middle" style="font-size: 92%; fill-opacity: 0.85">Address: 1Dw8&hellip;c4Ue</text>
+<g style="fill: var(--paper); stroke: var(--ink-soft)">
+<rect x="74" y="56" width="174" height="28" rx="14"/>
+<rect x="74" y="134" width="174" height="42" rx="3"/>
+<rect x="74" y="222" width="174" height="42" rx="3"/>
+<rect x="356" y="228" width="172" height="42" rx="3"/>
+<path d="M11 134 H33 L41 142 V176 H11 Z" style="fill: #d9dce0"/>
+</g>
+<path style="fill: none; stroke: #5c626b; stroke-width: 1.5" d="M16 141 h8 M28 141 h8 M16 147 h8 M28 147 h8 M16 153 h8 M28 153 h8 M16 159 h8 M28 159 h8 M16 165 h8 M28 165 h8 M16 171 h8 M28 171 h8"/>
+<g style="fill: none; stroke: var(--ink); stroke-width: 1.5">
+<rect x="84" y="62" width="16" height="16" rx="3"/>
+<circle cx="86" cy="155" r="4.5"/>
+<path d="M90.5 155 H104 M99 155 V160 M103 155 V160"/>
+</g>
+<path d="M84 234 h2.6 v2.6 h-2.6 Z M86.6 234 h2.6 v2.6 h-2.6 Z M89.2 234 h2.6 v2.6 h-2.6 Z M94.4 234 h2.6 v2.6 h-2.6 Z M97 234 h2.6 v2.6 h-2.6 Z M99.6 234 h2.6 v2.6 h-2.6 Z M84 236.6 h2.6 v2.6 h-2.6 Z M89.2 236.6 h2.6 v2.6 h-2.6 Z M94.4 236.6 h2.6 v2.6 h-2.6 Z M99.6 236.6 h2.6 v2.6 h-2.6 Z M84 239.2 h2.6 v2.6 h-2.6 Z M86.6 239.2 h2.6 v2.6 h-2.6 Z M89.2 239.2 h2.6 v2.6 h-2.6 Z M94.4 239.2 h2.6 v2.6 h-2.6 Z M97 239.2 h2.6 v2.6 h-2.6 Z M99.6 239.2 h2.6 v2.6 h-2.6 Z M91.8 241.8 h2.6 v2.6 h-2.6 Z M97 241.8 h2.6 v2.6 h-2.6 Z M84 244.4 h2.6 v2.6 h-2.6 Z M86.6 244.4 h2.6 v2.6 h-2.6 Z M89.2 244.4 h2.6 v2.6 h-2.6 Z M94.4 244.4 h2.6 v2.6 h-2.6 Z M97 244.4 h2.6 v2.6 h-2.6 Z M84 247 h2.6 v2.6 h-2.6 Z M89.2 247 h2.6 v2.6 h-2.6 Z M97 247 h2.6 v2.6 h-2.6 Z M99.6 247 h2.6 v2.6 h-2.6 Z M84 249.6 h2.6 v2.6 h-2.6 Z M86.6 249.6 h2.6 v2.6 h-2.6 Z M89.2 249.6 h2.6 v2.6 h-2.6 Z M94.4 249.6 h2.6 v2.6 h-2.6 Z M99.6 249.6 h2.6 v2.6 h-2.6 Z"/>
+<g>
+<circle cx="88" cy="66" r="1.5"/>
+<circle cx="96" cy="66" r="1.5"/>
+<circle cx="92" cy="70" r="1.5"/>
+<circle cx="88" cy="74" r="1.5"/>
+<circle cx="96" cy="74" r="1.5"/>
+</g>
+<g class="flow" marker-end="url(#arrow)">
+<path d="M161 84 V132"/>
+<path d="M161 176 V220"/>
+<path d="M74 149 H43"/>
+<path d="M41 161 H72"/>
+<path d="M260 191 H346"/>
+<path d="M348 209 H262"/>
+</g>
+<g text-anchor="middle" style="font-weight: 600">
+<text x="161" y="14">Your device</text>
+<text x="442" y="108">BToken account database</text>
+<text x="161" y="45">Wallet</text>
+<text x="172" y="74">Random generator</text>
+<text x="26" y="127">Backup</text>
+<text x="176" y="151">Secret key</text>
+<text x="170" y="239">Public address</text>
+</g>
+<g text-anchor="middle">
+<text x="176" y="168">river, lemon, &hellip;, stone</text>
+<text x="170" y="256">1K7f&hellip;Qx3b</text>
+<text x="442" y="245">Address: 1Bq2&hellip;m9Ta</text>
+<text x="442" y="262">Balance: 35 BTK</text>
+</g>
+<g style="fill: var(--accent)">
+<text x="167" y="112">Chooses once</text>
+<text x="167" y="202">Computes</text>
+<text x="304" y="185" text-anchor="middle">Send</text>
+<text x="304" y="225" text-anchor="middle">Receive</text>
+</g>
+</svg>
+</figure>
+</section>
+
+<h2>Backup and Recovery</h2>
+<section id="survive-loss">
+<p>When you create your wallet, it chooses the twelve words at random from a fixed list of common words, so that nobody can guess them. Write them down on paper, in the right order. If your phone is lost, stolen or broken, you enter the twelve words on a new device. Your btokens, custom tokens and bitcoin are then there again, because the BToken chain and the Bitcoin chain record them, not the phone.</p>
+<p>On your device, the wallet encrypts the secret key with a password that you choose. So a thief who steals your phone cannot spend anything without this password. If you forget the password, the twelve words give you access again.</p>
+<p>Whoever finds the twelve words, or just photographs them, can spend everything you have. So store them securely, best on paper in a safe or a deposit box. If you lose them, or think that somebody has seen them, create a new wallet with new words and send everything there as quickly as possible.</p>
+
+<figure>
+<svg class="diagram" viewBox="0 0 540 220" role="img" aria-label="On the left your device, a phone that shows the twelve words only as dots, with a lock and a password below them. On the right an open safe with a sheet of paper on which the twelve words are readable and numbered. An arrow named Backup leads from the device to the safe, and an arrow named Recovery leads back.">
+<defs>
+<marker id="arrow-backup" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5 2 L10 5 L5 8 Z"/></marker>
+</defs>
+<g text-anchor="middle" style="font-weight: 600">
+<text x="105" y="14">Your device</text>
+<text x="421" y="14">Safe</text>
+</g>
+<rect x="45" y="24" width="120" height="192" rx="14" style="fill: #2f4a66; stroke: #6f8fae; stroke-width: 1.5"/>
+<rect x="53" y="38" width="104" height="164" rx="4" style="fill: #d9dce0"/>
+<path style="fill: none; stroke: #a9bccf; stroke-width: 1.5" d="M95 32 H115"/>
+<path style="fill: none; stroke: #22252a; stroke-width: 3.5; stroke-linecap: round" stroke-dasharray="0.1 7.4" d="M66 58 h30 M114 58 h30 M66 71 h30 M114 71 h30 M66 84 h30 M114 84 h30 M66 97 h30 M114 97 h30 M66 110 h30 M114 110 h30 M66 123 h30 M114 123 h30"/>
+<path style="fill: none; stroke: #b07a1e; stroke-width: 2.5" d="M99.5 148 V143 A5.5 5.5 0 0 1 110.5 143 V148"/>
+<rect x="96" y="148" width="18" height="14" rx="2" style="fill: #b07a1e"/>
+<rect x="66" y="172" width="78" height="20" rx="3" style="fill: #ffffff; stroke: #7a828c"/>
+<rect x="346" y="34" width="150" height="172" rx="4" style="fill: #5b6875; stroke: #8b98a5; stroke-width: 1.5"/>
+<rect x="354" y="42" width="134" height="156" rx="2" style="fill: #14171b"/>
+<path d="M496 34 L528 24 V216 L496 206 Z" style="fill: #74828f; stroke: #98a5b1; stroke-width: 1.5"/>
+<g style="fill: none; stroke: #e0b455; stroke-width: 2">
+<ellipse cx="512" cy="120" rx="7" ry="15"/>
+<path d="M512 105 V135 M505 120 H519"/>
+</g>
+<path d="M362 56 H468 L480 68 V180 H362 Z" style="fill: #d9dce0"/>
+<path d="M468 56 V68 H480 Z" style="fill: #aeb4bb"/>
+<g class="flow" marker-end="url(#arrow-backup)">
+<path d="M165 104 H344"/>
+<path d="M346 134 H167"/>
+</g>
+<text x="105" y="186" text-anchor="middle" style="fill: #22252a">Password</text>
+<g text-anchor="end" style="font-size: 82%; fill: #22252a">
+<text x="376" y="75">1</text><text x="381" y="75" text-anchor="start">river</text>
+<text x="376" y="93">2</text><text x="381" y="93" text-anchor="start">lemon</text>
+<text x="376" y="111">3</text><text x="381" y="111" text-anchor="start">cloud</text>
+<text x="376" y="129">4</text><text x="381" y="129" text-anchor="start">chair</text>
+<text x="376" y="147">5</text><text x="381" y="147" text-anchor="start">tiger</text>
+<text x="376" y="165">6</text><text x="381" y="165" text-anchor="start">bread</text>
+<text x="434" y="75">7</text><text x="439" y="75" text-anchor="start">piano</text>
+<text x="434" y="93">8</text><text x="439" y="93" text-anchor="start">sugar</text>
+<text x="434" y="111">9</text><text x="439" y="111" text-anchor="start">horse</text>
+<text x="434" y="129">10</text><text x="439" y="129" text-anchor="start">apple</text>
+<text x="434" y="147">11</text><text x="439" y="147" text-anchor="start">ocean</text>
+<text x="434" y="165">12</text><text x="439" y="165" text-anchor="start">stone</text>
+</g>
+<g text-anchor="middle" style="fill: var(--accent)">
+<text x="255" y="97">Backup</text>
+<text x="255" y="151">Recovery</text>
+</g>
+</svg>
+<figcaption class="captions">
+<p>The twelve words, encrypted. Your wallet uses them for signing every transaction you make.</p>
+<p>The twelve words, readable. Use them for recovery if your device is lost or broken.</p>
+</figcaption>
+</figure>
+</section>
+
+<h2>Privacy with Several Wallets</h2>
+<section id="separate-wallets">
+<p>Many people have more than one email address, some tied to their real identity and some tied to invented virtual identities for pseudonymous use. In the same way, you can have several wallets. Each has its own twelve words, which you can store in different places. One wallet can also have several addresses, for example one for each department of a shop. The same twelve words control them all.</p>
+
+<figure>
+<svg class="diagram" viewBox="0 0 540 244" role="img" aria-label="Three wallets of one user, side by side and not connected. Each has a secret key of twelve words of its own, and lines lead from the key to the addresses that belong to it. The shop wallet has the three addresses Bakery, Fruit and Drinks, the private wallet has the two addresses Wages and Savings, and the pseudonymous wallet has the two addresses Online games and Blog.">
+<g>
+<rect class="box" x="6" y="2" width="172" height="240" rx="6"/>
+<path style="fill: none; stroke: #3f6f9f; stroke-width: 2" d="M26 78 V211 M26 115 H40 M26 163 H40 M26 211 H40"/>
+<rect x="16" y="36" width="152" height="42" rx="3" style="fill: #3f6f9f"/>
+<g style="fill: none; stroke: #ffffff; stroke-width: 1.5">
+<circle cx="27" cy="57" r="4.5"/>
+<path d="M31.5 57 H45 M40 57 V62 M44 57 V62"/>
+</g>
+<text x="92" y="23" text-anchor="middle" style="font-weight: 600">Shop wallet</text>
+<g text-anchor="middle" style="fill: #ffffff">
+<text x="107" y="53" style="font-weight: 600">Secret key</text>
+<text x="107" y="70">river, &hellip;, stone</text>
+</g>
+<rect x="40" y="96" width="128" height="38" rx="3" style="fill: var(--paper); stroke: #3f6f9f; stroke-width: 1.5"/>
+<text x="104" y="112" text-anchor="middle" style="font-weight: 600">Bakery</text>
+<text x="104" y="128" text-anchor="middle">1K7f&hellip;Qx3b</text>
+<rect x="40" y="144" width="128" height="38" rx="3" style="fill: var(--paper); stroke: #3f6f9f; stroke-width: 1.5"/>
+<text x="104" y="160" text-anchor="middle" style="font-weight: 600">Fruit</text>
+<text x="104" y="176" text-anchor="middle">1Vb2&hellip;n5Ka</text>
+<rect x="40" y="192" width="128" height="38" rx="3" style="fill: var(--paper); stroke: #3f6f9f; stroke-width: 1.5"/>
+<text x="104" y="208" text-anchor="middle" style="font-weight: 600">Drinks</text>
+<text x="104" y="224" text-anchor="middle">1Es8&hellip;t9Gm</text>
+</g>
+<g>
+<rect class="box" x="184" y="2" width="172" height="240" rx="6"/>
+<path style="fill: none; stroke: #4f7d5a; stroke-width: 2" d="M204 78 V163 M204 115 H218 M204 163 H218"/>
+<rect x="194" y="36" width="152" height="42" rx="3" style="fill: #4f7d5a"/>
+<g style="fill: none; stroke: #ffffff; stroke-width: 1.5">
+<circle cx="205" cy="57" r="4.5"/>
+<path d="M209.5 57 H223 M218 57 V62 M222 57 V62"/>
+</g>
+<text x="270" y="23" text-anchor="middle" style="font-weight: 600">Private wallet</text>
+<g text-anchor="middle" style="fill: #ffffff">
+<text x="285" y="53" style="font-weight: 600">Secret key</text>
+<text x="285" y="70">cabin, &hellip;, honey</text>
+</g>
+<rect x="218" y="96" width="128" height="38" rx="3" style="fill: var(--paper); stroke: #4f7d5a; stroke-width: 1.5"/>
+<text x="282" y="112" text-anchor="middle" style="font-weight: 600">Wages</text>
+<text x="282" y="128" text-anchor="middle">1Lw6&hellip;d2Rc</text>
+<rect x="218" y="144" width="128" height="38" rx="3" style="fill: var(--paper); stroke: #4f7d5a; stroke-width: 1.5"/>
+<text x="282" y="160" text-anchor="middle" style="font-weight: 600">Savings</text>
+<text x="282" y="176" text-anchor="middle">1Yh3&hellip;u7Pe</text>
+</g>
+<g>
+<rect class="box" x="362" y="2" width="172" height="240" rx="6"/>
+<path style="fill: none; stroke: #7a5f9c; stroke-width: 2" d="M382 78 V163 M382 115 H396 M382 163 H396"/>
+<rect x="372" y="36" width="152" height="42" rx="3" style="fill: #7a5f9c"/>
+<g style="fill: none; stroke: #ffffff; stroke-width: 1.5">
+<circle cx="383" cy="57" r="4.5"/>
+<path d="M387.5 57 H401 M396 57 V62 M400 57 V62"/>
+</g>
+<text x="448" y="23" text-anchor="middle" style="font-weight: 600">Pseudonymous wallet</text>
+<g text-anchor="middle" style="fill: #ffffff">
+<text x="463" y="53" style="font-weight: 600">Secret key</text>
+<text x="463" y="70">eagle, &hellip;, violin</text>
+</g>
+<rect x="396" y="96" width="128" height="38" rx="3" style="fill: var(--paper); stroke: #7a5f9c; stroke-width: 1.5"/>
+<text x="460" y="112" text-anchor="middle" style="font-weight: 600">Online games</text>
+<text x="460" y="128" text-anchor="middle">1Xj9&hellip;a4Zt</text>
+<rect x="396" y="144" width="128" height="38" rx="3" style="fill: var(--paper); stroke: #7a5f9c; stroke-width: 1.5"/>
+<text x="460" y="160" text-anchor="middle" style="font-weight: 600">Blog</text>
+<text x="460" y="176" text-anchor="middle">1Np7&hellip;w3Fe</text>
+</g>
+</svg>
+</figure>
+<p>This separation matters because everybody can see all transfers on the BToken chain and on the Bitcoin chain. The chains show only addresses and no names. But if your employer pays your wages to your address, your employer knows that this address is yours, and can see what else it receives and where you send it. The same is true for a neighbour who has once bought something from you.</p>
+<p>If you send btokens or bitcoin from one of your wallets to another, everybody can see this transfer too. It suggests that both wallets belong to the same person. There are three ways to avoid this:</p>
+<ul>
+<li>Let people pay directly into the right wallet, such as your customers into the wallet of your shop. Then you need no transfer between your wallets. This is the simplest way.</li>
+<li>Buy btokens or bitcoin for cash, and let the seller send them to the wallet where you need them.</li>
+<li>Send your bitcoin or btokens to an online service provider, such as a bank or an exchange, and withdraw them from there to your other wallet. Your neighbour and your employer then do not see the connection. The provider itself does, because it knows both addresses.</li>
+</ul>
+</section>
+
+<h2>Account Rent</h2>
+<section id="rent">
+<p>All computers of the BToken network keep a copy of the entire BToken account database, which stores every account of all users. If holding an account cost nothing, this database would grow unbounded: accounts that nobody uses any more would stay in it, and somebody could fill it with millions of useless accounts. At some point, a smartphone or an ordinary computer could no longer keep it, and only large companies could take part in the network.</p>
+<p>The <a class="term" href="Glossary.html#rent">rent</a> prevents this. Whoever takes up space in the database pays for it as long as they use it, and an account that nobody uses any more disappears once its btokens are used up. The miners receive the rent as part of the <a class="term" href="Glossary.html#block-reward">block reward</a>.</p>
+<p>The rent is paid in btokens and is taken from the account by itself, about every two weeks. Each time, an account pays one <a class="term" href="Glossary.html#bsat">bsat</a> for each byte it stores, and 100'000'000 bsats make one btoken.</p>
+<p>The rent is tiny. An account that holds only btokens takes up 38 bytes, so it pays 38 bsats every two weeks. If one btoken were worth 100 dollars, that would be less than one hundredth of a cent. Each kind of custom token that the account holds adds 28 bsats, whatever its amount. Whoever creates a custom token pays more, because the account then also stores its fields. The chapter <a href="CustomTokens.html#rent">Custom Tokens</a> calculates this with the example of a farmer.</p>
+<p>An account that has no btokens left is deleted, together with all custom tokens on it. Your wallet therefore keeps enough btokens for the rent and warns you before they run out. If your account held only btokens, you lose nothing: your address stays the same, and the next btokens that arrive there open the account again.</p>
+
+<figure>
+<svg class="diagram" viewBox="0 0 540 154" role="img" aria-label="An account that nobody uses, over six weeks. Today it holds 114 bsats. Every two weeks, 38 bsats go from the account to a miner, so it holds 76 bsats after two weeks and 38 bsats after four weeks. After six weeks nothing is left, and the account is deleted.">
+<defs>
+<marker id="arrow-rent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5 2 L10 5 L5 8 Z"/></marker>
+</defs>
+<text x="61" y="14" text-anchor="middle" style="font-weight: 600">Today</text>
+<rect class="box" x="5" y="24" width="112" height="58" rx="6"/>
+<text x="61" y="45" text-anchor="middle">114 bsats</text>
+<rect x="15" y="56" width="92" height="14" rx="2" style="fill: var(--paper); stroke: var(--ink-soft)"/>
+<rect class="computed" x="15" y="56" width="92" height="14" rx="2"/>
+<text x="200" y="14" text-anchor="middle" style="font-weight: 600">2 weeks</text>
+<rect class="box" x="144" y="24" width="112" height="58" rx="6"/>
+<text x="200" y="45" text-anchor="middle">76 bsats</text>
+<rect x="154" y="56" width="92" height="14" rx="2" style="fill: var(--paper); stroke: var(--ink-soft)"/>
+<rect class="computed" x="154" y="56" width="61" height="14" rx="2"/>
+<path style="fill: none; stroke: var(--ink-soft); stroke-width: 1.5" d="M119 53 H137"/>
+<path style="fill: var(--ink-soft)" d="M135 49 L142 53 L135 57 Z"/>
+<path class="flow" marker-end="url(#arrow-rent)" d="M174 82 V120"/>
+<text x="183" y="106" style="fill: var(--accent)">38 bsats</text>
+<rect x="144" y="122" width="112" height="28" rx="14" style="fill: var(--paper); stroke: var(--ink-soft)"/>
+<text x="200" y="140" text-anchor="middle" style="font-weight: 600">Miner</text>
+<text x="339" y="14" text-anchor="middle" style="font-weight: 600">4 weeks</text>
+<rect class="box" x="283" y="24" width="112" height="58" rx="6"/>
+<text x="339" y="45" text-anchor="middle">38 bsats</text>
+<rect x="293" y="56" width="92" height="14" rx="2" style="fill: var(--paper); stroke: var(--ink-soft)"/>
+<rect class="computed" x="293" y="56" width="31" height="14" rx="2"/>
+<path style="fill: none; stroke: var(--ink-soft); stroke-width: 1.5" d="M258 53 H276"/>
+<path style="fill: var(--ink-soft)" d="M274 49 L281 53 L274 57 Z"/>
+<path class="flow" marker-end="url(#arrow-rent)" d="M313 82 V120"/>
+<text x="322" y="106" style="fill: var(--accent)">38 bsats</text>
+<rect x="283" y="122" width="112" height="28" rx="14" style="fill: var(--paper); stroke: var(--ink-soft)"/>
+<text x="339" y="140" text-anchor="middle" style="font-weight: 600">Miner</text>
+<text x="478" y="14" text-anchor="middle" style="font-weight: 600">6 weeks</text>
+<rect x="422" y="24" width="112" height="58" rx="6" style="fill: none; stroke: var(--ink-soft); stroke-width: 1.5" stroke-dasharray="5 4"/>
+<text x="478" y="57" text-anchor="middle">Deleted</text>
+<path style="fill: none; stroke: var(--ink-soft); stroke-width: 1.5" d="M397 53 H415"/>
+<path style="fill: var(--ink-soft)" d="M413 49 L420 53 L413 57 Z"/>
+<path class="flow" marker-end="url(#arrow-rent)" d="M452 82 V120"/>
+<text x="461" y="106" style="fill: var(--accent)">38 bsats</text>
+<rect x="422" y="122" width="112" height="28" rx="14" style="fill: var(--paper); stroke: var(--ink-soft)"/>
+<text x="478" y="140" text-anchor="middle" style="font-weight: 600">Miner</text>
+<g text-anchor="middle">
+<text x="61" y="106">Account that</text>
+<text x="61" y="123">nobody uses</text>
+</g>
+</svg>
+</figure>
+</section>
+</body>
+</html>

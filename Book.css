@@ -220,6 +220,16 @@ figure {
   margin: 1.5rem 0;
 }
 
+.captions {
+  display: grid;
+  grid-template-columns: 38.9% 44%;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
 .diagram {
   display: block;
   width: 100%;
