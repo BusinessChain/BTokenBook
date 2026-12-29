@@ -341,8 +341,8 @@
 <p>For the next harvest the farmer creates a new custom token, because the old one is final and names the old delivery period.</p>
 
 <h3 id="rent">Rent, and how a token ends</h3>
-<p>Every account pays a tiny <a class="term" href="Glossary.html#rent">rent</a> in btokens, which the chapter <a href="Wallet.html#rent">The Wallet</a> explains. The more data an account stores, the higher its rent. The number of tokens does not matter: 1'000 maize tokens cost the same rent as one, while a further kind of custom token raises it.</p>
-<p>The farmer&rsquo;s account, with all fields of the maize token, takes up about 230 bytes, so it pays about 230 <a class="term" href="Glossary.html#bsat">bsats</a> every two weeks. If one btoken were worth 100 dollars, that would be less than one tenth of a cent.</p>
+<p>Every account pays a tiny <a class="term" href="Glossary.html#rent">rent</a> in btokens, which the chapter <a href="Wallet.html#rent">The Wallet</a> explains. The more data an account stores, the higher its rent. The number of tokens does not matter: 1'000 maize tokens cost the same rent as one, while each kind of custom token on an account adds 28 <a class="term" href="Glossary.html#bsat">bsats</a> every two weeks. These 28 bsats end only when the holder <a class="term" href="Glossary.html#revoking">revokes</a> the custom token, not when the holder has sent all of its tokens away.</p>
+<p>Whoever creates a custom token pays more, because the account then also stores its fields. The farmer&rsquo;s account, with all fields of the maize token, takes up about 230 bytes, so it pays about 230 bsats every two weeks. If one btoken were worth 100 dollars, that would be less than one tenth of a cent.</p>
 <p>An account that has no btokens left for the rent is deleted. This concerns both sides:</p>
 <ul>
 <li>If a holder&rsquo;s account is deleted, the maize tokens on it are deleted too. The protocol records the account and the amount for about two weeks, so that the farmer can mint new tokens for the holder. The holder should ask the farmer for them within this time.</li>
