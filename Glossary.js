@@ -13,7 +13,7 @@ const GLOSSARY = {
   "btoken-database": ["BToken account database", "The list of all accounts with what each of them holds. All computers in the BToken network compute it from the BToken chain and keep a copy of it."],
   "btoken-protocol": ["BToken protocol", "The rules that all computers in the BToken network follow."],
   "btoken-transaction": ["BToken transaction", "A small data package that describes a change of the BToken state, such as of what an account holds. It takes effect once a BToken block contains it."],
-  "circulation": ["Circulation", "All tokens of a custom token that have left the issuing account."],
+  "circulation": ["Circulation", "All tokens of a custom token that somebody other than the issuer holds."],
   "custom-token": ["Custom token", "A contract that a user, its issuer, has created on the BToken network under a name of its own. It says who delivers what and when to whoever returns a token."],
   "fee": ["Fee", "What a BToken transaction costs. The sender chooses it. When a block is full, the transactions that pay the highest fee per byte are served first."],
   "hash": ["Hash", "A value computed from a file or a text. If a single character of the file changes, so does its hash, so the hash shows whether a file is still the same."],
