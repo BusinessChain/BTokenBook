@@ -17,14 +17,16 @@
 <p>Your wallet has a public <a class="term" href="Glossary.html#address">address</a>, and it works like an email address: you give it to others, and they use it to send you btokens, <a class="term" href="Glossary.html#custom-token">custom tokens</a> or bitcoin. To access your account, your wallet needs a secret key, which consists of <a class="term" href="Glossary.html#twelve-words">twelve words</a>. These twelve words must be kept secret and must not get lost.</p>
 
 <figure>
-<svg class="diagram" viewBox="0 0 540 288" role="img" aria-label="In the middle your device with the wallet. A random generator, shown by a dice, chooses the secret key of twelve words once. Arrows lead from the secret key to a backup on a sheet of paper on the left and back. The wallet computes the public address, shown by a QR code, from the secret key. On the right the BToken account database with many accounts, one behind the other, each with an address and a balance. The third account has the address of your wallet. Two more arrows show that the wallet sends to the accounts in the database and receives from them.">
+<svg class="diagram" viewBox="0 0 540 288" role="img" aria-label="In the middle your device with the wallet. A random generator, shown by a dice, chooses the secret key of twelve words once. Arrows lead from the secret key to a backup on a sheet of paper on the left and back. The wallet computes the public address, shown by a QR code, from the secret key. On the right the BToken network, which holds the account database with many accounts, one behind the other, each with an address and a balance. The third account has the address of your wallet. Two more arrows show that the wallet sends to the BToken network and receives from it.">
 <defs>
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5 2 L10 5 L5 8 Z"/></marker>
 </defs>
 <g class="box">
 <rect x="62" y="24" width="198" height="258" rx="6"/>
-<rect x="348" y="118" width="188" height="164" rx="6"/>
+<rect x="338" y="80" width="198" height="202" rx="6"/>
+<rect x="346" y="110" width="182" height="164" rx="6"/>
 </g>
+<g transform="translate(-5 -8)">
 <rect x="386.5" y="137" width="111" height="42" rx="3" style="fill: color-mix(in srgb, var(--paper) 17%, var(--panel)); stroke: var(--ink-soft); stroke-opacity: 0.12"/>
 <text x="442" y="145.1" text-anchor="middle" style="font-size: 57%; fill-opacity: 0.16">Address: 1Rk6&hellip;b3Np</text>
 <rect x="382" y="148" width="120" height="42" rx="3" style="fill: color-mix(in srgb, var(--paper) 33%, var(--panel)); stroke: var(--ink-soft); stroke-opacity: 0.2"/>
@@ -37,11 +39,12 @@
 <text x="442" y="203.9" text-anchor="middle" style="font-size: 85%; fill-opacity: 0.68">Address: 1K7f&hellip;Qx3b</text>
 <rect x="362" y="209" width="160" height="42" rx="3" style="fill: color-mix(in srgb, var(--paper) 100%, var(--panel)); stroke: var(--ink-soft); stroke-opacity: 0.8"/>
 <text x="442" y="222.7" text-anchor="middle" style="font-size: 92%; fill-opacity: 0.85">Address: 1Dw8&hellip;c4Ue</text>
+</g>
 <g style="fill: var(--paper); stroke: var(--ink-soft)">
 <rect x="74" y="56" width="174" height="28" rx="14"/>
 <rect x="74" y="134" width="174" height="42" rx="3"/>
 <rect x="74" y="222" width="174" height="42" rx="3"/>
-<rect x="356" y="228" width="172" height="42" rx="3"/>
+<rect x="351" y="220" width="172" height="42" rx="3"/>
 <path d="M11 134 H33 L41 142 V176 H11 Z" style="fill: #d9dce0"/>
 </g>
 <path style="fill: none; stroke: #5c626b; stroke-width: 1.5" d="M16 141 h8 M28 141 h8 M16 147 h8 M28 147 h8 M16 153 h8 M28 153 h8 M16 159 h8 M28 159 h8 M16 165 h8 M28 165 h8 M16 171 h8 M28 171 h8"/>
@@ -63,12 +66,13 @@
 <path d="M161 176 V220"/>
 <path d="M74 149 H43"/>
 <path d="M41 161 H72"/>
-<path d="M260 191 H346"/>
-<path d="M348 209 H262"/>
+<path d="M260 191 H336"/>
+<path d="M338 209 H262"/>
 </g>
 <g text-anchor="middle" style="font-weight: 600">
 <text x="161" y="14">Your device</text>
-<text x="442" y="108">BToken account database</text>
+<text x="437" y="70">BToken network</text>
+<text x="437" y="100">Account database</text>
 <text x="161" y="45">Wallet</text>
 <text x="172" y="74">Random generator</text>
 <text x="26" y="127">Backup</text>
@@ -78,14 +82,14 @@
 <g text-anchor="middle">
 <text x="176" y="168">river, lemon, &hellip;, stone</text>
 <text x="170" y="256">1K7f&hellip;Qx3b</text>
-<text x="442" y="245">Address: 1Bq2&hellip;m9Ta</text>
-<text x="442" y="262">Balance: 35 BTK</text>
+<text x="437" y="237">Address: 1Bq2&hellip;m9Ta</text>
+<text x="437" y="254">Balance: 35 BTK</text>
 </g>
 <g style="fill: var(--accent)">
 <text x="167" y="112">Chooses once</text>
 <text x="167" y="202">Computes</text>
-<text x="304" y="185" text-anchor="middle">Send</text>
-<text x="304" y="225" text-anchor="middle">Receive</text>
+<text x="299" y="185" text-anchor="middle">Send</text>
+<text x="299" y="225" text-anchor="middle">Receive</text>
 </g>
 </svg>
 </figure>
@@ -93,7 +97,7 @@
 
 <h2>Backup and Recovery</h2>
 <section id="survive-loss">
-<p>When you create your wallet, it chooses the twelve words at random from a fixed list of common words, so that nobody can guess them. Write them down on paper, in the right order. If your phone is lost, stolen or broken, you enter the twelve words on a new device. Your btokens, custom tokens and bitcoin are then there again, because the BToken chain and the Bitcoin chain record them, not the phone.</p>
+<p>When you create your wallet, it chooses the twelve words at random from a fixed list of common words, so that nobody can guess them. Write them down on paper, in the right order. If your phone is lost, stolen or broken, you enter the twelve words on a new device. Your btokens, custom tokens and bitcoin then reappear, because the BToken chain and the Bitcoin chain record them, not the phone. To find your bitcoin, the wallet first has to resync the Bitcoin chain, which can take a while.</p>
 <p>On your device, the wallet encrypts the secret key with a password that you choose. So while the wallet is closed, a thief who steals your phone cannot spend anything without this password. If you forget the password, the twelve words give you access again.</p>
 <p>Whoever finds the twelve words, or just photographs them, can spend everything you have. So store them securely, best on paper in a safe or a deposit box. If you lose them, or think that somebody has seen them, create a new wallet with new words and send everything there as quickly as possible.</p>
 
@@ -155,10 +159,10 @@
 
 <h2>Privacy with Several Wallets</h2>
 <section id="separate-wallets">
-<p>Many people have more than one email address, some tied to their real identity and some tied to invented virtual identities for pseudonymous use. In the same way, you can have several wallets. Each has its own twelve words, which you can store in different places. One wallet can also have several addresses, for example one for each department of a shop. The same twelve words control them all.</p>
+<p>Many people have more than one email address, some tied to their real identity and some tied to invented virtual identities for pseudonymous use. In the same way, you can have several wallets. Each has its own twelve words. One wallet can also have several addresses, for example one for each department of a shop. The same twelve words control them all.</p>
 
 <figure>
-<svg class="diagram" viewBox="0 0 540 244" role="img" aria-label="Three wallets of one user, side by side and not connected. Each has a secret key of twelve words of its own, and lines lead from the key to the addresses that belong to it. The shop wallet has the three addresses Bakery, Fruit and Drinks, the private wallet has the two addresses Wages and Savings, and the pseudonymous wallet has the two addresses Online games and Blog.">
+<svg class="diagram" viewBox="0 0 540 244" role="img" aria-label="Three wallets of one user, side by side and not connected. Each has a secret key of twelve words of its own, and lines lead from the key to the addresses that belong to it. The shop wallet has the three addresses Bakery, Fruit and Drinks, the private wallet has the three addresses Salary, Savings and Family, and the pseudonymous wallet has the two addresses Online games and Blog.">
 <g>
 <rect class="box" x="6" y="2" width="172" height="240" rx="6"/>
 <path style="fill: none; stroke: #3f6f9f; stroke-width: 2" d="M26 78 V211 M26 115 H40 M26 163 H40 M26 211 H40"/>
@@ -184,7 +188,7 @@
 </g>
 <g>
 <rect class="box" x="184" y="2" width="172" height="240" rx="6"/>
-<path style="fill: none; stroke: #4f7d5a; stroke-width: 2" d="M204 78 V163 M204 115 H218 M204 163 H218"/>
+<path style="fill: none; stroke: #4f7d5a; stroke-width: 2" d="M204 78 V211 M204 115 H218 M204 163 H218 M204 211 H218"/>
 <rect x="194" y="36" width="152" height="42" rx="3" style="fill: #4f7d5a"/>
 <g style="fill: none; stroke: #ffffff; stroke-width: 1.5">
 <circle cx="205" cy="57" r="4.5"/>
@@ -196,11 +200,14 @@
 <text x="285" y="70">cabin, &hellip;, honey</text>
 </g>
 <rect x="218" y="96" width="128" height="38" rx="3" style="fill: var(--paper); stroke: #4f7d5a; stroke-width: 1.5"/>
-<text x="282" y="112" text-anchor="middle" style="font-weight: 600">Wages</text>
+<text x="282" y="112" text-anchor="middle" style="font-weight: 600">Salary</text>
 <text x="282" y="128" text-anchor="middle">1Lw6&hellip;d2Rc</text>
 <rect x="218" y="144" width="128" height="38" rx="3" style="fill: var(--paper); stroke: #4f7d5a; stroke-width: 1.5"/>
 <text x="282" y="160" text-anchor="middle" style="font-weight: 600">Savings</text>
 <text x="282" y="176" text-anchor="middle">1Yh3&hellip;u7Pe</text>
+<rect x="218" y="192" width="128" height="38" rx="3" style="fill: var(--paper); stroke: #4f7d5a; stroke-width: 1.5"/>
+<text x="282" y="208" text-anchor="middle" style="font-weight: 600">Family</text>
+<text x="282" y="224" text-anchor="middle">1Gd5&hellip;r8Hn</text>
 </g>
 <g>
 <rect class="box" x="362" y="2" width="172" height="240" rx="6"/>
@@ -224,22 +231,22 @@
 </g>
 </svg>
 </figure>
-<p>This separation matters because everybody can see all transfers on the BToken chain and on the Bitcoin chain. The chains show only addresses and no names. But if your employer pays your wages to your address, your employer knows that this address is yours, and can see what else it receives and where you send it. The same is true for a neighbour who has once bought something from you.</p>
+<p>This separation matters because everybody can see all transfers on the BToken chain and on the Bitcoin chain. The chains show only addresses and no names. But if your employer pays your salary to your address, your employer knows that this address is yours, and can see what else it receives and where you send it. The same is true for a neighbour who has once bought something from you.</p>
 <p>If you send btokens or bitcoin from one of your wallets to another, everybody can see this transfer too. It suggests that both wallets belong to the same person. There are three ways to avoid this:</p>
 <ul>
 <li>Let people pay directly into the right wallet, such as your customers into the wallet of your shop. Then you need no transfer between your wallets. This is the simplest way.</li>
-<li>Buy btokens or bitcoin for cash, and let the seller send them to the wallet where you need them.</li>
+<li>Buy btokens or bitcoin for cash, and let the seller send them to the wallet where you need them. You can also sell btokens or bitcoin from one wallet for cash and buy them back later into another wallet.</li>
 <li>Send your bitcoin or btokens to an online service provider, such as a bank or an exchange, and withdraw them from there to your other wallet. Your neighbour and your employer then do not see the connection. The provider itself does, because it knows both addresses.</li>
 </ul>
 </section>
 
 <h2>Account Rent</h2>
 <section id="rent">
-<p>All computers of the BToken network keep a copy of the entire BToken account database, which stores every account of all users. If holding an account cost nothing, this database would grow unbounded: accounts that nobody uses any more would stay in it, and somebody could fill it with millions of useless accounts. At some point, a smartphone or an ordinary computer could no longer keep it, and only large companies could take part in the network.</p>
+<p>All computers of the BToken network keep a copy of the entire BToken account database, which stores every account of all users. If holding an account cost nothing, this database would grow unbounded: accounts that nobody uses any more would stay in it, and somebody could fill it with millions of useless accounts.</p>
 <p>The <a class="term" href="Glossary.html#rent">rent</a> prevents this. Whoever takes up space in the database pays for it as long as they use it, and an account that nobody uses any more disappears once its btokens are used up. The miners receive the rent as part of the <a class="term" href="Glossary.html#block-reward">block reward</a>.</p>
 <p>The rent is paid in btokens and is taken from the account by itself, about every two weeks. Each time, an account pays one <a class="term" href="Glossary.html#bsat">bsat</a> for each byte it stores, and 100'000'000 bsats make one btoken.</p>
 <p>The rent is tiny. An account that holds only btokens takes up 38 bytes, so it pays 38 bsats every two weeks. If one btoken were worth 100 dollars, that would be less than one hundredth of a cent.</p>
-<p>An account that has no btokens left is deleted, together with all custom tokens on it. Your wallet therefore keeps enough btokens for the rent and warns you before they run out. If your account held only btokens, you lose nothing: your address stays the same, and the next btokens that arrive there open the account again.</p>
+<p>An account that has no btokens left is deleted. Your address stays the same, and the next btokens that arrive there open the account again.</p>
 
 <figure>
 <svg class="diagram" viewBox="0 0 540 154" role="img" aria-label="An account that nobody uses, over six weeks. Today it holds 100 bsats. Every two weeks, 38 bsats go from the account to a miner, so it holds 62 bsats after two weeks and 24 bsats after four weeks. After six weeks, the last 24 bsats go to a miner, and the account is deleted.">

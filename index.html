@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The BToken/Bitcoin Protocol Stack and its Applications</title>
+<title>The BToken Book</title>
 <link rel="stylesheet" href="Book.css">
 </head>
 <body>
 <h1>The BToken/Bitcoin Protocol Stack and its Applications</h1>
 <h2>Concepts for everyone</h2>
 <ol class="contents">
-<li><a href="Mining.html">BToken Mining</a></li>
 <li><a href="Wallet.html">The Wallet</a></li>
+<li><a href="Mining.html">BToken Mining</a></li>
 <li><a href="AtomicSwaps.html">Atomic Swaps</a></li>
 <li><a href="CustomTokens.html">Custom Tokens</a></li>
 </ol>
@@ -20,5 +20,15 @@
 <li><a href="Consensus.html">The BToken Consensus Algorithm</a></li>
 </ol>
 <p><a href="Glossary.html">Glossary</a></p>
+<script>
+// Opens a section of a chapter directly: #Wallet-separate-wallets leads to Wallet.html#separate-wallets.
+function openSection() {
+  const match = location.hash.match(/^#([A-Za-z]+)-([A-Za-z0-9-]+)$/);
+  if (match && document.querySelector(`a[href="${match[1]}.html"]`))
+    location.replace(`${match[1]}.html#${match[2]}`);
+}
+addEventListener('hashchange', openSection);
+openSection();
+</script>
 </body>
 </html>
